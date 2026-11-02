@@ -1,0 +1,65 @@
+docs/specs/entry-command.md
+  s_cc636ebba87171::t_1403baa6a2e157 178-181
+  s_cc636ebba87171::t_fd8d1764a4606f 13
+  s_cc636ebba87171::t_60b5d87b92a667 127
+  s_cc636ebba87171::t_0b416e2ab734ef 32-33
+docs/specs/verification-skill.md
+  s_cc636ebba87171::t_834e6482b1d542 175-182
+  s_cc636ebba87171::t_8f253eaf2eebec 85-86
+  s_cc636ebba87171::t_ddd2e390184493 217
+  s_cc636ebba87171::t_b7ff41b89ab712 45
+docs/specs/skill-rulings.md
+  s_cc636ebba87171::t_26ff6fa6146402 315-316
+  s_cc636ebba87171::t_defa285a0ef256 468-480
+  s_cc636ebba87171::t_c9d3472dfd8026 330
+  s_cc636ebba87171::t_aca77a561cf958 448
+  s_cc636ebba87171::t_379f2a14571166 30
+  s_cc636ebba87171::t_54e968a749f9c2 181
+  s_cc636ebba87171::t_59906c15ece4c5 322
+  s_cc636ebba87171::t_ce920c36cf0d9b 341
+  s_cc636ebba87171::t_e8e53933d8a2fb 379
+docs/specs/friday-review.md
+  s_cc636ebba87171::t_dc39f5ec6a6e18 1-338
+GLOSSARY.md
+  s_cc636ebba87171::t_0a8ff67859223b 206,209-211
+  s_cc636ebba87171::t_c88aa7917250bf 221-224
+  s_cc636ebba87171::t_658ac821fb0902 213-216
+  s_cc636ebba87171::t_55fc01b8446c17 212
+docs/specs/friday-merge.md
+  s_cc636ebba87171::t_ddfe26c2155805 1-102
+docs/adr/0011-live-checks-are-playwright-test-files.md
+  s_cc636ebba87171::t_10468c75104045 22
+docs/adr/0013-a-verdict-is-script-evidence-and-sols-judgement-once-per-patch.md
+  s_cc636ebba87171::t_6ff9b328a6b0f1 1-40
+docs/specs/design-skill.md
+  s_cc636ebba87171::t_4fda0e006f9488 237
+  s_cc636ebba87171::t_dc5a96a731ed68 247
+  s_cc636ebba87171::t_bb3e966467cf3a 270
+docs/specs/friday-implement.md
+  s_cc636ebba87171::t_94cda5f09c573a 65
+  s_cc636ebba87171::t_2d4677f1777ec6 138
+  s_cc636ebba87171::t_8845ad11f15a63 185-188,190
+  s_cc636ebba87171::t_01efafde725e33 189
+  s_cc636ebba87171::t_773c10245d47a0 97
+  s_cc636ebba87171::t_09a4172593f2d5 78-83
+  s_cc636ebba87171::t_9f36aa2502fa0d 99
+  s_cc636ebba87171::t_4b4413574af1e9 101
+  s_cc636ebba87171::t_2dafd2fbfd40c2 13
+  s_cc636ebba87171::t_9a4fa2d2df6e31 127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "19d7b8b03328ea72d5fb0849ca5d2ce24e2b4a76",
+  "prompts": {},
+  "sessions": {
+    "s_cc636ebba87171": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "17acb136-db4a-4626-b03e-8a21d09851b2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
