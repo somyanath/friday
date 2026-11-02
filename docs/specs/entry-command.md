@@ -10,7 +10,7 @@
 |---|---|
 | `/friday <task>` | Picks a Route for the task |
 | `/friday #42` or an issue URL | Works from that issue, and reuses it as the job's issue |
-| `/friday <PR link>` | The PR stage or the merge step, from what Somya asks |
+| `/friday <PR link>` | The PR stage or `friday-merge`, from what Somya asks |
 | `/friday` alone | Lists what's in flight in this project (open Pickup notes, open PRs, frontier tickets) and asks which to pick up |
 | `/friday <question about Friday>` | Answers it with a ready-to-send prompt and a link to the file the answer came from. No work starts. |
 
@@ -29,8 +29,8 @@
 
 | Kind | Skills |
 |---|---|
-| Playbook | the design skill, `friday-implement`, `friday-debugging`, `friday-unattended-run`, `friday-architect`, `friday-to-tickets`, `friday-pickup-note`, `friday-retro`, `matt-grill-with-docs`, `matt-to-spec`, `matt-wayfinder`, `matt-improve-codebase-architecture`, `pstack-how`, `pstack-ketchup`, `pstack-correct`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, and the merge step, weekly sweep and Upstream check from the fog |
-| Reference skill | `friday-tdd`, `friday-review`, `friday-pr`, `friday-prototype`, `friday-research`, `friday-writing-for-agents`, `matt-grilling`, `matt-domain-modeling`, `matt-codebase-design`, `matt-wizard`, `pstack-principles`, `pstack-typescript-best-practices`, `pstack-technical-writing`, `pstack-unslop`, `pstack-decision-trail`, `pstack-fan-out`, `pstack-visual-parity`, `pstack-in-your-own-words` |
+| Playbook | the design skill, `friday-implement`, `friday-debugging`, `friday-unattended-run`, `friday-architect`, `friday-to-tickets`, `friday-pickup-note`, `friday-retro`, `matt-grill-with-docs`, `matt-to-spec`, `matt-wayfinder`, `matt-improve-codebase-architecture`, `pstack-how`, `pstack-ketchup`, `pstack-correct`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, `friday-merge`, and the weekly sweep and Upstream check from the fog |
+| Reference skill | `friday-tdd`, `friday-review` (closed to Claude: only the Verdict command and a graph's final check run it, through Codex, [#24](https://github.com/somyanath/friday/issues/24)), `friday-pr`, `friday-prototype`, `friday-research`, `friday-writing-for-agents`, `matt-grilling`, `matt-domain-modeling`, `matt-codebase-design`, `matt-wizard`, `pstack-principles`, `pstack-typescript-best-practices`, `pstack-technical-writing`, `pstack-unslop`, `pstack-decision-trail`, `pstack-fan-out`, `pstack-visual-parity`, `pstack-in-your-own-words` |
 | Only Somya runs it | `pstack-sharpen`, `pstack-automate-me`, `matt-setup-ts-deep-modules`, `matt-wait-what`, and Emil's `emil-product-thinking` and `emil-ask-lapse`. `/friday` names them and never runs them. |
 
 ## Picking the Route
@@ -124,7 +124,7 @@ Every UI Route goes into the design skill, which picks Emil's skills (ADR-0008).
 | Task | Playbook |
 |---|---|
 | "check on PR 42", "get it green" | `friday-implement`'s PR stage: `check` mode for one status pass, `drive` mode to a Ready PR. It never merges. |
-| "merge PR 42" | The merge step: the Verdict command, then `gh pr merge --squash --match-head-commit`. UI work is left for Somya to merge in the browser. At attended, the merge hook asks Somya. A background session refuses (#19). |
+| "merge PR 42" | [`friday-merge`](friday-merge.md): reads the `verdict` check on the head and never runs one, so a PR without ✓ goes back to the PR stage. Then `gh pr merge --squash --match-head-commit`. UI work is left for Somya to merge in the browser. At attended, the merge hook asks Somya. A background session stops and reports the PR as Ready (#19). |
 | "pick up where we left off" / "pause" | `friday-pickup-note`, read side / write side |
 
 ### Friday upkeep, in Friday's own repo
@@ -175,6 +175,10 @@ Carried from `poteto-mode` (see the [skill rulings](skill-rulings.md#what-other-
 - **Autonomy fixed at attended,** never raised. Nearly every change there edits Friday's skills, hooks or rules, which decide how all later work is checked.
 - **Surfaces** are added as they are designed, as in any project.
 - **No Verification skill** until the repo has an app that runs, so that check is skipped. Proving that a skill change works is the map's **Proving skills work** fog.
+- **PRs with a Verdict, but no Live check** ([#24](https://github.com/somyanath/friday/issues/24)). This replaces #19's line that this repo commits straight to `main`.
+  - Changes go through PRs, as in any project. The Verdict command runs the Finish condition and the review, and skips the Live check.
+  - The repo is private on GitHub Free, where asking for rulesets returns 403: "Upgrade to GitHub Pro or make this repository public to enable this feature". So `verdict` is posted but can't be required.
+  - The merge hook checks for `verdict` ✓, then asks Somya, and that is the gate.
 
 ## Facts found while deciding
 

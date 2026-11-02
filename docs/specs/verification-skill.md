@@ -42,7 +42,7 @@
   - Playwright's entry: the root `package.json` line, or the `.agents/` files;
   - the CI job.
 
-  The maintenance pass may edit only the skill folder and this list.
+  The maintenance pass may edit only the skill folder and this list. It may also move a ticket's scenario out of `.agents/scenarios/` into the map ([#24](https://github.com/somyanath/friday/issues/24)).
 
 ## Playwright
 
@@ -82,8 +82,8 @@ Each command returns JSON, and its error messages say what to do instead.
 - **Ready:** `launch` waits until the app is usable from empty data, including migrations and the seed (Q8), not just until a process answers. Each page has a ready marker the checks wait for.
 - **A dirty tree** is recorded in the state file and in `result.json`. A check on a dirty tree can't back a Verdict.
 - **Under Codex,** which can't launch Chrome:
-  - a Sol Verifier's Claude host session runs `launch`;
-  - Sol runs `doctor` and `check` inside Codex's sandbox, with network on, attached to that Chrome.
+  - **for a Verdict,** the Verdict command runs `launch`, `doctor` and `check` itself, outside Codex, and Sol only judges the evidence, with network off ([`friday-review`](friday-review.md), ADR-0013);
+  - **when Sol investigates,** a Claude session runs `launch`, and Sol runs `doctor` and `check` inside Codex's sandbox, with network on, attached to that Chrome.
 
   Tested inside the sandbox: both sizes passed in 2.3 s.
 
@@ -172,8 +172,15 @@ The Feature map is the maintained list of the app's user-facing features. pstack
 ## Tickets and feature PRs
 
 - **A ticket carries its own Live check scenario,** a Playwright test that `check` runs from its path. It imports the skill's fixture, like the map's tests.
+- **The Builder writes it first** ([#24](https://github.com/somyanath/friday/issues/24)):
+  - from the ticket's words, the user path and the expected result, which `friday-to-tickets` writes;
+  - as its first commit, before any code, and it must fail at the base commit;
+  - at `.agents/scenarios/<issue>-<slug>.spec.ts`, or `.agents/scenarios/<app>/…` in a project with several apps.
+
+  It stays on `main`, so a graph's final check can rerun it. The Verifier compares it at its first commit with the head, and any weakening is a Fail.
+- **A ticket with no user path of its own,** such as a refactor, tooling or a dependency bump, has no scenario file. The touched features' map tests stand in.
+- **The map tests a Verifier runs:** beyond the ticket's scenario, the tests of the features the diff touches, named from the map's index ([`friday-review`](friday-review.md#steps)). A touched test that fails because the ticket changed that behaviour on purpose is noted, not a Fail.
 - **Feature PRs never touch the skill.** The map catches up in the maintenance pass, which can take a ticket's test into the map as it is.
-- **Still open:** who writes a ticket's scenario and when, and which map tests the Verifier runs before a Verdict. Both belong to [How does a Verifier reach a Verdict, and what does the merge step do with it?](https://github.com/somyanath/friday/issues/24).
 
 ## CI
 
@@ -207,7 +214,7 @@ pstack's pass stays: index hygiene, a source wave, reconcile, a live pass, triag
 - **The live pass is Sonnet against the production build.** It runs the map's tests first, then fixes the ones that fail because the skill has drifted and writes tests for features the map is missing.
 - **Incremental by default:** features whose code changed, plus new pages. A full pass only when asked.
 - **Product gaps** (the app is broken, not the map) are filed as GitHub bug issues, never fixed in this PR.
-- **What it may edit:** the skill folder and its listed footprint, never product code. On each run it:
+- **What it may edit:** the skill folder and its listed footprint, never product code. It may also move tickets' scenarios out of `.agents/scenarios/` into the map. On each run it:
   1. deletes the Markdown file and test file of any feature the app no longer has, once the source wave and the live pass both show it gone;
   2. removes dependencies that no skill file uses;
   3. deletes the app's skill and symlink when the app itself is removed from the project, and the `.agents/` files once no Verification skill remains;
@@ -218,7 +225,6 @@ pstack's pass stays: index hygiene, a source wave, reconcile, a live pass, triag
 
 ## Left to other tickets
 
-- [How does a Verifier reach a Verdict, and what does the merge step do with it?](https://github.com/somyanath/friday/issues/24): who writes a ticket's scenario and when; which map tests a Verifier runs.
 - [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29): Chrome and Playwright's ffmpeg on each machine.
 - [Which recurring jobs does Friday run, on which mechanism, and what does the weekly sweep do?](https://github.com/somyanath/friday/issues/35):
   - when the full map runs;

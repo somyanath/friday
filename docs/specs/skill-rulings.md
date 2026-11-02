@@ -27,7 +27,7 @@ Out of scope: Somya's `notemaker`, the Figma plugin, the synced claude.ai skills
 | pstack subagents (2) | 2 cut |
 | Emil (43) | 40 kept (32 called, 6 read, 2 run only by Somya), 3 cut |
 
-Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copies, plus the design skill, the entry command and the setup pieces still in the fog.
+Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copies, plus the design skill, the entry command and the setup pieces still in the fog. The 14th, `friday-merge`, was the merge step from the fog until [#24](https://github.com/somyanath/friday/issues/24) gave it a spec.
 
 ## How to read the tables
 
@@ -178,7 +178,7 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `pause-safely` | Pickup note | All | Merge | `friday-pickup-note` | Write side |
 | `opening-a-pr` | PR | Non-UI work, Deliver, Refinement | Merge | `friday-pr` | Its sections and length cap |
 | `investigation` | Explaining code | Refinement, Non-UI work, Friday upkeep | Merge | `pstack-how` | The read-only route into `how`, ending in a trade-off table when choosing |
-| `shipping` | Merge step | Non-UI work | Merge | merge step | Only its single-PR rules; the stack-landing parts are dropped |
+| `shipping` | Merge step | Non-UI work | Merge | `friday-merge` | Only its single-PR rules; the stack-landing parts are dropped |
 | `worktree-cleanup` | Weekly sweep | Friday upkeep | Merge | weekly sweep | The iOS simulator cleanup is dropped |
 | `visual-parity` | No counterpart | Non-UI work, Refinement | Keep | `pstack-visual-parity` | Proves a change alters nothing a user sees |
 
@@ -312,12 +312,14 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-review`
 
-- **Built from:** Matt `code-review`; pstack `interrogate`, `blast-radius`; uses Emil's `emil-ui-review` (called) and `review-animations` (read) on UI PRs.
+- **Spec:** [`friday-review.md`](friday-review.md), with the Verdict command, its two modes and the second seat ([#24](https://github.com/somyanath/friday/issues/24), ADR-0013).
+- **Built from:** Matt `code-review`; pstack `interrogate`, `blast-radius`; uses Emil's `emil-ui-review` and `review-animations` on UI PRs, both read by path, since Sol reads them through Codex.
 - **Place:** Non-UI work, Deliver, Refinement.
 - **Must do:**
   - **Role:** the review half of a Verifier's check; the Live check is the other half (ADR-0004).
   - **Two axes:** Matt's repo standards and spec match, in separate subagents, plus his fail-early check. Fowler's code smells are the baseline, it owns refactoring, and repo standards override.
   - **Who reviews:** one reviewer from the other family by default (Sol through Codex), with a second seat only on contested work. It uses pstack's lead-judgment buckets, and an empty review is valid.
+    - **Contested work,** settled in [#24](https://github.com/somyanath/friday/issues/24): `friday-architect`'s cross-judge recommended a different design than the one picked. The second seat is Opus, on the standards and spec axes.
   - **Merge Danger check (from blast-radius):** name the one fact the change is safe because of, and prove it by running code. Never trust the author's own call on whether the change is reversible.
   - **When it runs:**
     - Never in the session that wrote the code.
@@ -325,7 +327,7 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
     - One pass: act on findings that cite their source, then stop.
   - **On UI PRs:** `emil-ui-review`, plus `review-animations` when motion changed, are the craft check. Where they disagree with the standards axis on UI code, Emil wins, with project rules first (ADR-0008).
   - **Name:** `friday-review`, to avoid Claude Code's own `/code-review`.
-- **Calls:** `emil-ui-review`; reads `review-animations`; Codex for the other-family seat.
+- **Calls:** reads `emil-ui-review` and `review-animations`; Codex for Sol's calls, and `claude -p` for the Opus seat on contested work.
 
 ### `friday-to-tickets`
 
@@ -336,7 +338,7 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **Approval first:** shows Somya a numbered list to approve before anything is published.
   - **Every ticket carries:**
     - a Finish condition that fails at the base commit
-    - one Live check (ADR-0004)
+    - one Live check (ADR-0004), in words: the user path and the expected result, from which the Builder writes the test first. A ticket with no user path of its own says "no new user path" ([#24](https://github.com/somyanath/friday/issues/24))
     - its test seams (Q10)
     - the answer to "what can I demo when this is done?"
   - **UI tickets** are marked for the Ship gate.
@@ -374,7 +376,7 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
       - answer a false claim with the proof
       - never change code just to quiet a bot
       - send anything touching security, auth, data or migrations to Somya
-    - It stops at a Ready PR: GitHub's merge state is clean, or blocked only by Somya's code-owner review. It never merges; that's the merge step's job.
+    - It stops at a Ready PR: GitHub's merge state is clean, or blocked only by Somya's code-owner review. It never merges; that's the Merge step's job (`friday-merge`).
   - **Refactor branch (from refactoring):** pin behaviour with a test first, remove before adding, and move in small steps that keep the test passing, then prove nothing changed. Use `pstack-visual-parity` when UI code is touched. A redesign goes to `friday-architect`.
   - **Dropped:** cloud agents, Origin, Bugbot, the stack rules, and pstack's PR-watcher script (it uses `gh`).
 - **Calls:** `friday-tdd`, `friday-pr`, `emil-unslop-code`, `pstack-visual-parity`, the Verification skill; also `matt-grilling`, `pstack-decision-trail`, `pstack-ketchup`, and `friday-review` for a graph's final check ([spec](friday-implement.md)).
@@ -443,6 +445,7 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **Base:** `architect`'s phases and red flags.
   - **Candidates:** design-it-twice, meaning three or more very different interfaces built in parallel. They are scored against a rubric as in `arena`, with the best parts of the others grafted onto the winner.
   - **Diversity:** from different constraints and a Codex seat.
+  - **Contested:** when its cross-judge recommends a different design than the one picked, it says so on the ticket, and the tickets that build that interface get the `contested` label. That brings a second seat to their Verdicts ([#24](https://github.com/somyanath/friday/issues/24)). Which tickets carry it belongs to [#28](https://github.com/somyanath/friday/issues/28).
   - **Vocabulary:** Matt's, as the reference.
   - **Name:** "architect", because "design" in Friday means the UI design process.
 - **Calls:** `matt-codebase-design`, `pstack-principles`, Codex.
@@ -461,6 +464,19 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **Templates:** a project's own PR template wins (a Rule conflict), and the sections go inside it.
   - **Licence:** keeps Matt's `CREDITS.md` for the visuals menu taken from humanlayer's `show-me` (Apache 2.0).
 - **Calls:** `pstack-technical-writing`, `pstack-unslop`.
+
+### `friday-merge`
+
+- **Spec:** [`friday-merge.md`](friday-merge.md) ([#24](https://github.com/somyanath/friday/issues/24)). Until then this was the merge step in the fog.
+- **Built from:** pstack `shipping` playbook (single-PR rules only), and `autopilot-full`'s hold on a third rebase.
+- **Place:** Non-UI work.
+- **Must do:**
+  - **Merge only what the Verdict covers:** it reads the `verdict` check on the head, never runs one, and merges with `--match-head-commit`.
+  - **UI work, and any merge from a background session,** stop at Ready.
+  - **Merge by Autonomy level:** at attended the hook asks Somya, at unattended to PR Somya merges, and at unattended to merge the hook allows it.
+  - **Read the PR back** after merging, because a merge command can report success when it only queued the PR.
+  - **Dropped:** stacks, `--auto` and retargeting bases.
+- **Calls:** the PR stage, when the PR is behind `main` or has no `verdict` ✓.
 
 ### `friday-retro`
 
@@ -553,9 +569,5 @@ Friday ends up with 13 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 - **Switch-on playbook:**
   - It replaces `setup-matt-pocock-skills`, writing `docs/agents/` and creating the issue labels (including wayfinder's). AGENTS.md stays the main file, with CLAUDE.md pointing to it.
   - It writes the `skillOverrides` block for Emil's skills, and Codex's `[[skills.config]]` entries.
-- **Merge step** (fog), from `shipping`:
-  - A Verdict covers a patch: compare `git patch-id` at the Verdict's commit with the head before trusting it.
-  - Turn on auto-merge only when the Verdict covers the current head.
-  - Read the PR back after merging, because a merge command can report success when it only queued the PR.
 - **Weekly sweep** (fog), from `worktree-cleanup`: list old worktrees, show any uncommitted work before deleting, and take `--dry-run`.
 - **Emil reinstall check:** its list holds every kept and cut Emil skill above, including the paths of the six read by path.

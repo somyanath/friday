@@ -10,7 +10,7 @@
   - **the graph loop,** a whole Ticket graph, one Fleet session per ticket (ADR-0012);
   - **the PR stage,** which drives any Friday PR to Ready, UI work included;
   - **the refactor branch.**
-- It never merges. The merge step does, or Somya.
+- It never merges. [`friday-merge`](friday-merge.md) does, or Somya.
 - UI work goes through the design skill, which uses `friday-pr` and this skill's PR stage for its own PRs.
 
 **Built from** (ADR-0002, [skill rulings](skill-rulings.md#friday-implement)):
@@ -62,7 +62,7 @@ metadata:
 | Find files and read code | Explore subagents, returning file pointers, conventions and test commands, never pasted dumps | Haiku 5.5 |
 | Work out the approach, write the tests and code, run the checks, open the PR, drive it to Ready | the Builder: the ticket's own session | Sonnet 5.5 |
 | Edit along clean seams, after shared groundwork lands (rare) | at most 3 editing subagents, each in its own worktree; the session integrates and verifies (#12) | Sonnet 5.5 |
-| Review and Live check, then the Verdict | the Verifier, through Codex | GPT-6.1 Sol |
+| The Verdict: fixed steps, then judgement | the Verdict command runs the steps; the Verifier judges through Codex, with an Opus seat beside it on Contested work ([`friday-review`](friday-review.md)) | GPT-6.1 Sol |
 | Coordinate a graph | the coordinating session; it writes no code | Sonnet 5.5 |
 
 - **No mandatory hand-off.** pstack's `feature` makes the lead session hand all code to a subagent, so the reviewer never wrote it. Friday gets that separation from the Verifier, which is from the other family (ADR-0004), and from `friday-review`, which never runs in the session that wrote the code. A second Sonnet context per ticket would cost more and check nothing new.
@@ -75,8 +75,12 @@ By the time it starts, `/friday` has picked the Route, restated the task, and cr
 1. **Where it runs.**
    - A Fleet session is already in its own Superset workspace.
    - A session Somya started works in place: it creates `<type>/<issue>-<slug>` in the current folder when that folder is on `main` with nothing uncommitted. Otherwise it stops and offers a Superset workspace. It never stashes or moves Somya's work.
-2. **Read the ticket:** the Finish condition, the seams, the Live check scenario, and the links to the spec. When it can't write a Finish condition from the request, it grills Somya first with `matt-grilling` ([entry command](entry-command.md#non-ui-work)).
-3. **Run the Finish condition at the base commit** and record that it fails. That failure is the "before" in the PR's Evidence. If it passes, the condition doesn't test the change: the Builder fixes the condition, with Somya when present, before writing code.
+2. **Read the ticket:** the Finish condition, the seams, the Live check scenario's words (the user path and the expected result), and the links to the spec. When it can't write a Finish condition from the request, it grills Somya first with `matt-grilling` ([entry command](entry-command.md#non-ui-work)).
+   - **A ticket without scenario words,** such as a one-off `/friday` task, gets them from the Builder, written into the issue before any code. At attended, Somya sees them in the restate.
+   - **No new user path** (a refactor, tooling, a dependency bump): the issue says so, and there is no scenario file. The touched features' map tests stand in.
+3. **Pin the "before" at the base commit.** Both are the "before" in the PR's Evidence:
+   1. **Run the Finish condition** and record that it fails. If it passes, the condition doesn't test the change: the Builder fixes the condition, with Somya when present, before writing code.
+   2. **Write the scenario test first,** from the ticket's words, as the branch's first commit, at `.agents/scenarios/<issue>-<slug>.spec.ts` (`.agents/scenarios/<app>/…` in a project with several apps). Run it with `check` and record that it fails. The Verifier later compares it at this commit with the head, and any weakening is a Fail ([#24](https://github.com/somyanath/friday/issues/24)).
 4. **Explore** with Haiku subagents.
 5. **Build** with `friday-tdd` at the ticket's seams.
    - **Cadence:** typecheck and single test files often, the full suite once at the end.
@@ -90,11 +94,11 @@ By the time it starts, `/friday` has picked the Route, restated the task, and cr
    4. one Live check on a clean tree with `launch --prod`: the ticket's scenario plus the `@smoke` set. Its evidence goes in the PR.
       - The production build catches a broken build or a production-only bug here, before it costs a Verifier run and a fix round.
       - A project with no Verification skill (Friday's own repo) skips this: `skip: Live check (no Verification skill)`, and the Finish condition's commands stand in.
-      - A ticket with no scenario follows whatever [How does a Verifier reach a Verdict, and what does the merge step do with it?](https://github.com/somyanath/friday/issues/24) decides about who writes it.
+      - A ticket with no new user path has no scenario: the touched features' map tests run in its place.
 9. **Open the PR** with `friday-pr`: ready, never draft.
-10. **Run the PR stage** in `drive` mode until the PR is a Ready PR. Then the merge step takes over, or in a graph the coordinating session does.
+10. **Run the PR stage** in `drive` mode until the PR is a Ready PR. Then [`friday-merge`](friday-merge.md) takes over, or in a graph the coordinating session does.
 
-**Stop rule.** After 2 fix rounds that don't land, following a failed Live check or a Fail Verdict, the ticket stops.
+**Stop rule.** After 2 fix rounds that don't land, following a failed Live check or a Fail Verdict, the ticket stops. So does a second Blocked Verdict on the same patch, or an "Inconclusive: needs Somya" ([`friday-review`](friday-review.md#when-theres-no-verdict)).
 
 - In a session Somya started, it says where it's stuck and talks it through with Somya.
 - In a graph, it comments on its ticket with the reason and a link to the evidence, and adds the `stuck` label.
@@ -120,7 +124,7 @@ Runs a whole Ticket graph: the sub-issues of a spec issue, written by `friday-to
    - **Start** a Fleet session in its own Superset workspace whose only prompt is `/friday #<ticket>` ([entry command](entry-command.md#fleet-sessions)). How a session is started and tracked belongs to [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26).
    - **A Refinement ticket** routes itself through the design skill's Refinement path, like any UI work.
 4. **Short pointers between agents.** The ticket's issue holds everything a session needs, so the brief is only `/friday #<ticket>`. A session reports back only its PR link and state: Ready, or `stuck`. Nothing is pasted either way.
-5. **Merge Ready PRs one at a time.** The coordinating session runs the merge step for each, so merge prompts reach Somya in one place, and merges stay serial, as the ruleset's up-to-date rule needs (ADR-0007).
+5. **Merge Ready PRs one at a time.** The coordinating session runs [`friday-merge`](friday-merge.md) for each, so merge prompts reach Somya in one place, and merges stay serial, as the ruleset's up-to-date rule needs (ADR-0007).
    - **A PR that falls behind `main`** goes back to its own ticket session to rebase, because a branch has one writer. How the request reaches that session belongs to the Fleet dispatch ticket.
    - **attended:** the merge hook asks Somya before each merge.
    - **unattended to PR:** the hook refuses agent merges, so Somya merges in the browser and the loop watches for it.
@@ -131,7 +135,7 @@ Runs a whole Ticket graph: the sub-issues of a spec issue, written by `friday-to
 8. **Shared files.** The loop trusts the blocking links `friday-to-tickets` wrote between tickets that touch the same shared file, and never guesses. If two parallel PRs still collide, the one that merges second rebases in its PR stage.
 9. **Final check,** once the last ticket merges, skipped when the graph merged only one ticket:
    - **On `main`, production build:** every ticket's Finish condition, every ticket's Live check scenario, and the full Feature map. New features join the map only in its maintenance pass, so the tickets' own scenarios are what cover them here.
-   - **One review by Sol** (`friday-review`, through Codex) of the graph's merged commits. It judges only how the tickets fit together, not each ticket's own lines, which had their own review:
+   - **One review by Sol** (`friday-review`'s [`graph` mode](friday-review.md#graph-mode), through Codex) of the graph's merged commits. It judges only how the tickets fit together, not each ticket's own lines, which had their own review:
      - code duplicated or clashing across tickets;
      - two tickets solving one problem two ways;
      - whether the spec as a whole is met, including requirements no ticket covered.
@@ -178,7 +182,12 @@ pstack's `background` and `threads-only` modes are dropped.
      - The same failure twice is real.
      - A failure in code the PR didn't touch means the base is stale: check with `git merge-base --is-ancestor`, and rebase instead of retrying.
 3. **Wait** on a background `gh pr checks <pr> --watch`, which wakes the session when CI finishes. No polling loop, and no second sleep.
-4. **Ask for a Verdict** once all that's left is what the Builder can't clear itself: the `verdict` check, and Somya's code-owner review. The Verdict command does this ([How does a Verifier reach a Verdict…?](https://github.com/somyanath/friday/issues/24)). A Fail Verdict's findings go back to step 2 as review findings, and count toward the stop rule.
+4. **Ask for a Verdict** once all that's left is what the Builder can't clear itself: the `verdict` check, and Somya's code-owner review. The Verdict command does this ([`friday-review`](friday-review.md#the-verdict-command)), for every PR, UI work included. After a rebase it carries the Verdict when the patch is unchanged. What comes back:
+   - **Pass,** or a carried Pass: go to step 5.
+   - **Fail:** its findings go back to step 2 as review findings, and count toward the stop rule. A finding the Builder thinks is false gets an answer with the proof. Then, once per patch, `verdict <pr> --rebuttal <file>` has the seat that raised it judge it again. If the seat holds it, that's a fix round.
+   - **Refused** (an input is missing): supply what the error names and ask again. Not a fix round.
+   - **Inconclusive: blocked:** one fresh run. A second Blocked stops the ticket (the [stop rule](#one-ticket-branch-skillmd)). Not a fix round.
+   - **Inconclusive: needs Somya:** stop and ask Somya. In a graph, the ticket goes `stuck`. Not a fix round.
 5. **Stop at a Ready PR:** GitHub's merge state is clean, or blocked only by Somya's code-owner review. A UI PR is then at its Ship gate.
 
 ## Refactor branch (`refactor.md`)
@@ -220,11 +229,6 @@ A missing feature or a real bug found on the way is split out as its own ticket.
 
 ## Handed on
 
-- **[How does a Verifier reach a Verdict, and what does the merge step do with it?](https://github.com/somyanath/friday/issues/24):**
-  - who writes a ticket's scenario when the ticket has none;
-  - what an Inconclusive Verdict does to the PR stage;
-  - the graph-level review as a `friday-review` mode;
-  - the merge step the coordinating session runs.
 - **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):**
   - how the coordinating session starts ticket sessions, tracks them and asks one to rebase;
   - where the Decision trail lives;

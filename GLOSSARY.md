@@ -203,12 +203,24 @@ One run of the real app through the Verification skill: a scenario, the evidence
 _Avoid_: live lane, smoke test
 
 **Verdict**:
-A Verifier's Pass, Fail or Inconclusive on one exact commit. A new commit voids it unless the patch is unchanged.
+A Verifier's Pass, Fail or Inconclusive on one exact commit. A new commit voids it unless the patch is unchanged, in which case the Verdict carries to the new commit. Inconclusive means the Verifier was blocked or couldn't decide, and is never a pass. A patch gets one Verdict: a Fail is never rerun in the hope of a Pass.
 _Avoid_: approval, review, sign-off
+
+**Verdict ledger**:
+Friday's private list of every Verdict given in a project: the PR and commit, the outcome, and the earlier commit a carried Verdict came from.
+_Avoid_: verification log, audit log
+
+**Contested work**:
+Work built on a design that `friday-architect`'s cross-judge disputed, recommending a different design than the one picked. Its Verdicts get a second reviewer.
+_Avoid_: disputed work, controversial design
 
 **Ready PR**:
 A PR that nothing an agent may fix still blocks: GitHub would merge it now, or it waits only for Somya's code-owner review. Ready never means merged.
 _Avoid_: merge-ready, green
+
+**Merge step**:
+The step that merges a Ready PR of Non-UI work, as far as the project's Autonomy level lets an agent merge. It never merges UI work, which Somya merges at the Ship gate.
+_Avoid_: shipping, landing
 
 **Finish condition**:
 A statement of done, written before work starts, that commands can pass or fail.
