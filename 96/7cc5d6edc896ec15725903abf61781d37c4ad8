@@ -1,0 +1,38 @@
+GLOSSARY.md
+  s_2040c7c3553b80::t_71b665dd57084b 268-271
+  s_2040c7c3553b80::t_33315d0c541e58 254-267
+docs/specs/entry-command.md
+  s_2040c7c3553b80::t_cb1081577aad83 167-170
+  s_2040c7c3553b80::t_87e5751cd933d1 138,140
+docs/specs/design-skill.md
+  s_2040c7c3553b80::t_1fa50575efe65f 129
+  s_2040c7c3553b80::t_2c3f058f85b19a 289
+  s_2040c7c3553b80::t_660b889635d486 292,294-297
+  s_2040c7c3553b80::t_e9be58c7493c08 252
+  s_2040c7c3553b80::t_3e81b580dfd9de 64
+  s_2040c7c3553b80::t_7245009ed9fde9 193
+docs/specs/friday-retro.md
+  s_2040c7c3553b80::t_06e7c0d57bd861 209,243
+  s_2040c7c3553b80::t_e2bf0886ab3aba 1-208,210-242,244-323
+docs/specs/skill-rulings.md
+  s_2040c7c3553b80::t_bf552378dad5a5 541
+  s_2040c7c3553b80::t_06160cb9221bf7 535
+  s_2040c7c3553b80::t_015c51c2c01934 491
+  s_2040c7c3553b80::t_539ac9c3391e20 483
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "967cc5d6edc896ec15725903abf61781d37c4ad8",
+  "prompts": {},
+  "sessions": {
+    "s_2040c7c3553b80": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a97aebc-e7c4-4b07-86f7-efbcd0950c02",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
