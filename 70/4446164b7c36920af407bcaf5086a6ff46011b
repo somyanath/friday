@@ -1,0 +1,43 @@
+docs/specs/friday-architect.md
+  s_9a6550802cd531::t_8ee51c2dbf1f36 1-245
+  s_9a6550802cd531::t_6792787e2d530b 246-248
+docs/specs/friday-to-tickets.md
+  s_9a6550802cd531::t_c4552ad3e49998 1-212
+docs/specs/skill-rulings.md
+  s_9a6550802cd531::t_7986b4f4289efe 348-350
+  s_9a6550802cd531::t_c2a5b5783e9b27 444
+  s_9a6550802cd531::t_2b3b757c4daf46 500,506,508
+  s_9a6550802cd531::t_e5ddf7532ad6dc 334
+  s_9a6550802cd531::t_831e3052640ddd 451-452
+GLOSSARY.md
+  s_9a6550802cd531::t_413db8002a579f 222
+  s_9a6550802cd531::t_b4c5a4d3561bce 77-80
+  s_9a6550802cd531::t_9fa2a43e54f225 183-186
+docs/specs/friday-research.md
+  s_9a6550802cd531::t_f78bbe18d877f6 1-74,76-150
+  s_9a6550802cd531::t_7e083e881cc7c2 75
+docs/specs/friday-review.md
+  s_9a6550802cd531::t_41ab9109f0de03 146
+docs/specs/friday-implement.md
+  s_9a6550802cd531::t_7335b0809bd72d 69
+  s_9a6550802cd531::t_70d8777f0d48ee 101
+  s_9a6550802cd531::t_b606f8e1d4efc0 78
+docs/specs/entry-command.md
+  s_9a6550802cd531::t_658cadfc0dad34 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "704446164b7c36920af407bcaf5086a6ff46011b",
+  "prompts": {},
+  "sessions": {
+    "s_9a6550802cd531": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3096e6bb-ff26-4307-b4f9-6fd7ad3dba69",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
