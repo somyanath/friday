@@ -74,6 +74,10 @@ _Avoid_: workflow, pipeline, flow
 A skill that holds know-how for one step, such as writing a test or a PR body. Playbooks call it, and Claude may also start it on its own when it fits.
 _Avoid_: helper, utility skill
 
+**Architecture note**:
+The written record of a new module shape for Non-UI work, posted on the job's issue: the shape Somya picked, the drafts it was picked from, and the signs that it isn't holding. Tickets that build the shape link to it.
+_Avoid_: design note, design doc, RFC
+
 ### Projects
 
 **Project record**:
@@ -176,6 +180,10 @@ _Avoid_: reviewer, judge
 An agent that checks work it did not write and gives a Verdict, from the other model family where possible.
 _Avoid_: reviewer, judge, checker
 
+**Cross-judge**:
+The read-only agent from the other model family that scores `friday-architect`'s drafts blind against the rubric and recommends one to build from. It advises; Somya picks.
+_Avoid_: judge, reviewer, critic
+
 **Agent account**:
 The GitHub machine account every agent pushes, opens PRs and merges under in Friday projects, kept apart from Somya's own account.
 _Avoid_: bot, bot account, machine user
@@ -211,7 +219,7 @@ Friday's private list of every Verdict given in a project: the PR and commit, th
 _Avoid_: verification log, audit log
 
 **Contested work**:
-Work built on a design that `friday-architect`'s cross-judge disputed, recommending a different design than the one picked. Its Verdicts get a second reviewer.
+Work that creates or changes an interface whose Architecture note Somya picked against its Cross-judge, which recommended a different draft. Its Verdicts get a second reviewer.
 _Avoid_: disputed work, controversial design
 
 **Ready PR**:

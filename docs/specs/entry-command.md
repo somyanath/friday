@@ -114,7 +114,7 @@ Every UI Route goes into the design skill, which picks Emil's skills (ADR-0008).
 | A bug | `friday-debugging` |
 | Performance | `friday-debugging`'s performance branch; its hillclimb mode for one target number |
 | A refactor | `friday-implement`'s refactor branch, with `pstack-visual-parity` when UI code is touched |
-| A new module shape or interface | `friday-architect` |
+| A new module shape or interface | [`friday-architect`](friday-architect.md). Somya picks the shape, so it never runs in an Unattended run. |
 | An open logic question | `friday-prototype` (logic branch) |
 | "Where is this codebase hurting?" | `matt-improve-codebase-architecture` |
 | "Run until done", "I'm going to bed" | `friday-unattended-run`. Refused, with the reason, in a project at attended (ADR-0004). |

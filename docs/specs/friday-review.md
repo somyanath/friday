@@ -143,7 +143,7 @@ An empty review is valid. Any Act-on finding is a Fail, decided by the command. 
 
 - **When:** the PR's issue carries the `contested` label.
   - `friday-architect` adds it when its cross-judge recommends a different design than the one picked, and says so on the ticket.
-  - The tickets that build that interface carry the label. Which ones is settled in [What do friday-to-tickets, friday-architect and friday-research do, step by step?](https://github.com/somyanath/friday/issues/28)
+  - The tickets that create or change that interface carry the label; tickets that only call it don't ([`friday-architect`](friday-architect.md#contested), [#28](https://github.com/somyanath/friday/issues/28)).
   - This is pstack's order: `architect` first, then `interrogate` "if the design is contested".
 - **Who:** Opus 5.5 at `high`, running the standards and spec calls with the same instructions and schemas as Sol's:
 

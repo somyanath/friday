@@ -331,6 +331,7 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-to-tickets`
 
+- **Spec:** [`friday-to-tickets.md`](friday-to-tickets.md), with the ticket body, the two approvals, shared-file links and the two scripts ([#28](https://github.com/somyanath/friday/issues/28)).
 - **Built from:** Matt `to-tickets`; pstack `multi-phase-plan` playbook.
 - **Place:** Non-UI work, Refinement, Friday upkeep.
 - **Must do:**
@@ -344,8 +345,9 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **UI tickets** are marked for the Ship gate.
   - **Shared files:** two tickets that touch the same shared file get a blocking link, so a graph never runs them side by side ([#23](https://github.com/somyanath/friday/issues/23)).
   - **When to plan:** skip the plan for a one- or two-file change, and settle open questions by prototype first.
-  - **Wide refactors** follow expand, migrate, contract.
-  - **Dropped:** the ten-lane template, cloud machines and the plan-lint script.
+  - **Wide refactors** follow expand, migrate, contract, with no integration branch: batches that can't stay green alone become one ticket (ADR-0012, [#28](https://github.com/somyanath/friday/issues/28)).
+  - **One kind of work per ticket,** by the entry command's mixed-work rule ([#28](https://github.com/somyanath/friday/issues/28)).
+  - **Dropped:** the ten-lane template, cloud machines and the plan-lint script. Friday's own `check-tickets` checks its own template instead ([#28](https://github.com/somyanath/friday/issues/28)).
 - **Calls:** `friday-prototype` for open questions.
 
 ### `friday-implement`
@@ -439,13 +441,15 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-architect`
 
+- **Spec:** [`friday-architect.md`](friday-architect.md), with the four seats, the rubric, the Cross-judge, Somya's blind pick and the Architecture note ([#28](https://github.com/somyanath/friday/issues/28)).
 - **Built from:** pstack `architect`, `arena`; Matt `codebase-design`'s design-it-twice.
 - **Place:** Non-UI work, Friday upkeep.
 - **Must do:**
   - **Base:** `architect`'s phases and red flags.
   - **Candidates:** design-it-twice, meaning three or more very different interfaces built in parallel. They are scored against a rubric as in `arena`, with the best parts of the others grafted onto the winner.
   - **Diversity:** from different constraints and a Codex seat.
-  - **Contested:** when its cross-judge recommends a different design than the one picked, it says so on the ticket, and the tickets that build that interface get the `contested` label. That brings a second seat to their Verdicts ([#24](https://github.com/somyanath/friday/issues/24)). Which tickets carry it belongs to [#28](https://github.com/somyanath/friday/issues/28).
+  - **Contested:** when its Cross-judge recommends a different base than the one Somya picked, the Architecture note says so, and the tickets that create or change that interface get the `contested` label; tickets that only call it don't. That brings a second seat to their Verdicts ([#24](https://github.com/somyanath/friday/issues/24), [#28](https://github.com/somyanath/friday/issues/28)).
+  - **Stops at the shape:** it never writes the code and never runs unattended ([#28](https://github.com/somyanath/friday/issues/28)).
   - **Vocabulary:** Matt's, as the reference.
   - **Name:** "architect", because "design" in Friday means the UI design process.
 - **Calls:** `matt-codebase-design`, `pstack-principles`, Codex.
@@ -493,14 +497,15 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-research`
 
+- **Spec:** [`friday-research.md`](friday-research.md), with the brief, the stop rule, the helper's tools and the file ([#28](https://github.com/somyanath/friday/issues/28)).
 - **Built from:** Matt `research`; pstack `why` (confidence tiers, null-result rule).
 - **Place:** Non-UI work, Friday upkeep.
 - **Must do:**
   - **Sources:** primary sources only.
   - **Output:** one Markdown file on a `research/<name>` branch, never main.
-  - **Scope:** a narrow question, because it has no rule for when to stop reading.
+  - **Scope:** a narrow question, because it has no rule for when to stop reading. The brief lists at most 6 facts, and the helper stops when each has an answer or a Null ([#28](https://github.com/somyanath/friday/issues/28)).
   - **No nesting:** a research subagent never starts another one.
-  - **Claims:** carry confidence tiers, and a null result is reported as a result.
+  - **Claims:** carry confidence tiers, and a null result is reported as a result. `why`'s five tiers become Friday's four: High, Medium, Low, Null ([#28](https://github.com/somyanath/friday/issues/28)).
 - **Calls:** none.
 
 ### `friday-pickup-note`

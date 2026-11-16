@@ -66,7 +66,7 @@ metadata:
 | Coordinate a graph | the coordinating session; it writes no code | Sonnet 5.5 |
 
 - **No mandatory hand-off.** pstack's `feature` makes the lead session hand all code to a subagent, so the reviewer never wrote it. Friday gets that separation from the Verifier, which is from the other family (ADR-0004), and from `friday-review`, which never runs in the session that wrote the code. A second Sonnet context per ticket would cost more and check nothing new.
-- **A new module shape or interface** is outside the ticket. The Builder stops and goes back to `/friday`, which routes it to `friday-architect` (Opus).
+- **A new module shape or interface** is outside the ticket. The Builder stops and goes back to `/friday`, which routes it to `friday-architect` (Opus). In a graph or an Unattended run, it stops as `stuck` with "needs friday-architect", because Somya picks the shape there ([#28](https://github.com/somyanath/friday/issues/28)).
 
 ## One-ticket branch (`SKILL.md`)
 
@@ -75,7 +75,7 @@ By the time it starts, `/friday` has picked the Route, restated the task, and cr
 1. **Where it runs.**
    - A Fleet session is already in its own Superset workspace.
    - A session Somya started works in place: it creates `<type>/<issue>-<slug>` in the current folder when that folder is on `main` with nothing uncommitted. Otherwise it stops and offers a Superset workspace. It never stashes or moves Somya's work.
-2. **Read the ticket:** the Finish condition, the seams, the Live check scenario's words (the user path and the expected result), and the links to the spec. When it can't write a Finish condition from the request, it grills Somya first with `matt-grilling` ([entry command](entry-command.md#non-ui-work)).
+2. **Read the ticket:** the Finish condition, the seams, the Live check scenario's words (the user path and the expected result), and the links to the spec. When the ticket has an Architecture section, also read its [Architecture note](friday-architect.md#for-the-builder): its Contract and Scrap if sections hold for the whole ticket. When it can't write a Finish condition from the request, it grills Somya first with `matt-grilling` ([entry command](entry-command.md#non-ui-work)).
    - **A ticket without scenario words,** such as a one-off `/friday` task, gets them from the Builder, written into the issue before any code. At attended, Somya sees them in the restate.
    - **No new user path** (a refactor, tooling, a dependency bump): the issue says so, and there is no scenario file. The touched features' map tests stand in.
 3. **Pin the "before" at the base commit.** Both are the "before" in the PR's Evidence:
@@ -98,7 +98,7 @@ By the time it starts, `/friday` has picked the Route, restated the task, and cr
 9. **Open the PR** with `friday-pr`: ready, never draft.
 10. **Run the PR stage** in `drive` mode until the PR is a Ready PR. Then [`friday-merge`](friday-merge.md) takes over, or in a graph the coordinating session does.
 
-**Stop rule.** After 2 fix rounds that don't land, following a failed Live check or a Fail Verdict, the ticket stops. So does a second Blocked Verdict on the same patch, or an "Inconclusive: needs Somya" ([`friday-review`](friday-review.md#when-theres-no-verdict)).
+**Stop rule.** After 2 fix rounds that don't land, following a failed Live check or a Fail Verdict, the ticket stops. So does a second Blocked Verdict on the same patch, or an "Inconclusive: needs Somya" ([`friday-review`](friday-review.md#when-theres-no-verdict)), or a sign from its Architecture note's Scrap if list ([`friday-architect`](friday-architect.md#for-the-builder)).
 
 - In a session Somya started, it says where it's stuck and talks it through with Somya.
 - In a graph, it comments on its ticket with the reason and a link to the evidence, and adds the `stuck` label.
