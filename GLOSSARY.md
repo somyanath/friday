@@ -251,3 +251,21 @@ _Avoid_: sync, upgrade
 **Ruling**:
 Friday's decision on one upstream piece: keep, cut, merge or replace for a skill, or adopt, adapt or skip for an upstream change.
 _Avoid_: verdict, disposition
+
+### Improving Friday
+
+**Retro**:
+A look back at one session, or at every session since the last Retro, that proposes improvements to Friday or to a project for Somya to approve. It never makes a change itself.
+_Avoid_: reflect, post-mortem, review
+
+**Sighting**:
+One recorded occurrence of a possible lesson, such as a correction Somya gave, kept with a short quote as its evidence. A lesson is proposed once its class has two Sightings.
+_Avoid_: incident, occurrence, finding
+
+**Design look-back**:
+A look back over the last three Surfaces' Gate records, sidecars and usage, proposing changes to the slot menus, the design process's caps and the Critic for Somya to approve.
+_Avoid_: menu review, design retro
+
+**Reference library**:
+Friday's private collection of screenshots of professional pages, grouped by Surface kind and picked by Somya, that the Critic ranks a Variant against. It is a baseline, never a target, and no Builder sees it.
+_Avoid_: moodboard, inspiration set, benchmark

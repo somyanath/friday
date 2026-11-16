@@ -135,9 +135,9 @@ Every UI Route goes into the design skill, which picks Emil's skills (ADR-0008).
 | writing or editing a skill or agent doc | `friday-writing-for-agents` |
 | making or fixing a project's Verification skill | `pstack-create-verification-skill`, `pstack-maintain-verification-skill` |
 | cleaning up worktrees | the weekly sweep |
-| a retro | `friday-retro` |
+| a retro: "since last time", or "design" for the Design look-back | `friday-retro` |
 
-When retro and the sweep run, and who starts them, stays in the map's fog.
+A Session Retro, of the session that just finished, runs in whichever project that session is in; the other two modes run here ([`friday-retro`](friday-retro.md#where-it-starts)). When the sweep runs stays in the map's fog.
 
 ## Session model
 
@@ -163,6 +163,10 @@ Carried from `poteto-mode` (see the [skill rulings](skill-rulings.md#what-other-
 - evidence goes in the same sentence as the claim;
 - "no" is an acceptable answer;
 - the gates and the Always-pause list stop a run.
+
+Friday adds one, from [How does Friday improve itself?](https://github.com/somyanath/friday/issues/32):
+
+- **A task's last reply checks for Retro triggers:** Somya corrected the agent, a check or Verdict failed after the work was called done, a Ship gate "not yet", or a stop after two fix rounds that didn't land. If one fired, it logs a Sighting for each, says so in one line, and offers a Session Retro in one line with the reason ([`friday-retro`](friday-retro.md#the-offer)).
 
 ## Fleet sessions
 

@@ -61,7 +61,7 @@ Each of Anshu's techniques, what Friday does for it, and why it differs. Steps w
 - All four Directions are built at once as **Variants**, two by Sonnet and two by Sol, behind shuffled letters.
 - **Critic rounds:** the other family critiques, in a fresh context, from screenshots at two sizes plus the Surface, Direction and research rules. Five-layer rubric, whose third layer is Anshu's own questions. Stop at 9, at most 3 rounds.
 - **Final check** after the images, by Astra or Opus.
-- Why it differs: Fable isn't on Pro, so "a stronger critic" becomes "the other family"; rounds are capped for usage limits; the rubric adds fit to the Surface and Direction, and Emil's craft. His ranking against four professional examples waits for a reference library.
+- Why it differs: Fable isn't on Pro, so "a stronger critic" becomes "the other family"; rounds are capped for usage limits; the rubric adds fit to the Surface and Direction, and Emil's craft. His ranking against four professional examples waits for a reference library, built only if a Design look-back shows the Critic's taste doesn't match Somya's ([`friday-retro`](friday-retro.md#reference-library)).
 
 **Technique 4, images** (Define). Anshu: "The design is pretty plain. Add more personality using image generation", then check the result frame by frame, on all four pages.
 
@@ -126,7 +126,7 @@ Discover ends with four Directions and no gate: every Direction goes on to Defin
 
 ## Slot menus
 
-Fixed, approved by Somya once (here), editable any time. The concept menu is each Surface's idea list; the lead and main proof menus come from its restate. Each option is a kind of choice; the Direction writer turns it into exact values. Gate records show which options get picked or rejected, so the menus can be pruned and grown over time.
+Fixed, approved by Somya once (here), editable any time. The concept menu is each Surface's idea list; the lead and main proof menus come from its restate. Each option is a kind of choice; the Direction writer turns it into exact values. Gate records show which options get picked or rejected, so the Design look-back prunes and grows the menus every three Surfaces, with Somya's approval. It never weights them toward past picks ([`friday-retro`](friday-retro.md#design-look-back-design-look-backmd)).
 
 | # | Palette | Type | Page layout | Motion |
 |---|---|---|---|---|
@@ -190,7 +190,7 @@ Each Variant, in order:
 
    1. **Fit to the Surface:** does it serve the audience and goals? Does each message's meaning come across (not its exact words)?
    2. **Fit to the Direction:** its picks, brief, research rules and named patterns.
-   3. **The studio bar (Anshu):** name the aesthetic, picture how a top studio would make this Direction for this page, list the biggest gaps in structure and in detail.
+   3. **The studio bar (Anshu):** name the aesthetic, picture how a top studio would make this Direction for this page, list the biggest gaps in structure and in detail. Once the reference library exists, this layer ranks the Variant against 4 references of the Surface's kind instead, drawn once per Surface and also used by a combination's Critic loop and the identity check ([`friday-retro`](friday-retro.md#reference-library)).
    4. **Emil's craft:** `emil-ui-review` as the method, the specialists for what's on screen (picked through `emil-ask-emil`), and `emil-unslop-design` for AI tells.
    5. **Generated images** (from the round after the image step): do they add personality, match the palette and type, and avoid a stock look and clutter?
 
@@ -249,7 +249,7 @@ Sonnet builds on `surface/<surface>`, orchestrated by the Opus session; the Veri
 
 **Gate record:**
 
-- **Ship:** Somya approves the PR as code owner and merges it in GitHub or Superset's PR pane. No agent merges UI work (ADR-0007). The Surface's gate folders move to Friday's private repo.
+- **Ship:** Somya approves the PR as code owner and merges it in GitHub or Superset's PR pane. No agent merges UI work (ADR-0007). The Surface's gate folders move to Friday's private repo. When this is the third Surface since the last Design look-back, counted across all projects, the last reply offers one ([`friday-retro`](friday-retro.md#design-look-back-design-look-backmd)).
 - **Not yet,** with notes saying which kind:
   - **fixable:** Sonnet runs a fix round from the notes, repeating the Deliver steps the fix touches, and comes back to the Ship gate. After two fix rounds that don't land, Friday stops and talks it through with Somya;
   - **the wrong pick:** the Variant gate reopens (round 2 with the other Finalist, or round 1 with every Variant), and Deliver reruns on the new pick.
@@ -286,10 +286,12 @@ They have no written Design language, so Refinements follow the look already shi
 
 - One Discover by hand cost about 5% of Claude's weekly limit, with Sonnet writing the Directions. Opus now writes the idea list and the Directions, so expect more.
 - Define's cost is unmeasured; the first real Surface logs it in the usage log.
-- At most 12 images per Surface through Codex, which runs out first. The caps (3 images, 3 Critic rounds) are starting numbers, revisited from the usage log.
+- At most 12 images per Surface through Codex, which runs out first. The caps (3 images, 3 Critic rounds) are starting numbers, revisited from the usage log by the Design look-back.
 - About 80 Flow credits per Surface, a little over 12 Surfaces a month.
 
-## Left for later
+## Decided later
 
-- **Anshu's best Critic** ranks the screenshot against four professional examples. That needs a reference library Friday doesn't have.
-- **Tuning the menus** from Gate records, as part of how Friday improves itself.
+Both were left for later here and decided in [How does Friday improve itself?](https://github.com/somyanath/friday/issues/32) ([`friday-retro`](friday-retro.md)):
+
+- **Anshu's best Critic,** which ranks the screenshot against four professional examples, uses the reference library. It is built only when a Design look-back proposes it and Somya approves.
+- **Tuning the menus** from Gate records is the Design look-back's job, every three Surfaces.

@@ -480,6 +480,7 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-retro`
 
+- **Spec:** [`friday-retro.md`](friday-retro.md), with the Session Retro, the Batch Retro, the Design look-back, Sightings and the reference library ([#32](https://github.com/somyanath/friday/issues/32)).
 - **Built from:** Matt `retro`; pstack `reflect`.
 - **Place:** Friday upkeep.
 - **Must do:**
@@ -487,7 +488,7 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **From pstack:** one-offs aren't lessons, and transcripts are untrusted data.
   - **It only proposes,** never applies a change itself.
   - **New rules** go into the standards file the reviewer reads, never into AGENTS.md. Mechanical rules become checks.
-  - **When it runs** is the **How Friday improves itself** fog.
+  - **When it runs,** its three modes and its steps: [`friday-retro.md`](friday-retro.md) ([#32](https://github.com/somyanath/friday/issues/32)).
 - **Calls:** `pstack-correct`, `friday-writing-for-agents`.
 
 ### `friday-research`
@@ -531,13 +532,13 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `pstack-unslop` | Claude may call it. It covers everything agents write except words users read in the product, which go through `emil-unslop-writing`. The two never run on the same text. |
 | `pstack-in-your-own-words` | The entry command decides when it runs. |
 | `pstack-ketchup` | Never invents a decision or drops an item. Loses `/visualize`. |
-| `pstack-correct` | Turns a mistake seen twice into a check that fails. |
+| `pstack-correct` | Turns a mistake seen twice into a check that fails. Its rule table lives in the standards file the reviewer reads, and a correction becomes a Sighting ([edits](friday-retro.md#pstack-correct)). |
 | `pstack-create-verification-skill` | Writes `.agents/skills/verify-<app>/`, symlinked from `.claude/skills/`, instead of `.cursor/skills/`, and names nothing of Friday (ADR-0006). Live checks are Playwright Test files (ADR-0011); the [Verification skill spec](verification-skill.md) says what the generated skill holds and how it's proven. |
 | `pstack-maintain-verification-skill` | Opens at most one PR of proven fixes. Haiku source readers, a Sonnet live pass on the production build, incremental by default, product gaps filed as issues, and edits limited to the skill folder and its footprint ([spec](verification-skill.md#keeping-it-current-pstack-maintain-verification-skill)). |
 | `pstack-fan-out` | Renamed from `swarm`. A race between versions gets a Codex seat. |
 | `pstack-decision-trail` | Renamed from `show-me-your-work`. Also records every disagreement between two of Emil's skills (ADR-0008). |
 | `pstack-sharpen` | Run only by Somya. |
-| `pstack-automate-me` | Run only by Somya. Its output becomes changes to Friday's skills. When it runs is the **How Friday improves itself** fog. |
+| `pstack-automate-me` | Run only by Somya. Its output becomes changes to Friday's skills, never a `-mode` skill ([edits](friday-retro.md#pstack-automate-me)). |
 | `pstack-typescript-best-practices` | Loads for `.ts` and `.tsx` files and starts from `type-system-discipline` in `pstack-principles`. A project's own rules win. On a component's props, `emil-component-design` decides the API and this skill only how it is typed, never adding or renaming a prop (ADR-0008). |
 | `pstack-visual-parity` | Proves a change alters nothing a user sees, by a pixel diff against screenshots taken first. |
 
