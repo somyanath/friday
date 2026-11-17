@@ -1,0 +1,48 @@
+docs/specs/friday-implement.md
+  s_75ce3ce7a0c8b2::t_c4c892b62da609 238
+docs/specs/switch-on.md
+  s_75ce3ce7a0c8b2::t_0743324011ade9 133
+  s_75ce3ce7a0c8b2::t_ccbc7cebba7696 108-109
+  s_75ce3ce7a0c8b2::t_3682b07d3a77d7 1-107,110-132,134-224
+docs/specs/skill-rulings.md
+  s_75ce3ce7a0c8b2::t_34f431f76ac2a4 80
+  s_75ce3ce7a0c8b2::t_2fdd7e0c5c00a3 524-534
+  s_75ce3ce7a0c8b2::t_549e257d5cf0b1 588-592
+  s_75ce3ce7a0c8b2::t_775f1f26a21fc0 561-562
+  s_75ce3ce7a0c8b2::t_2aff84f08e7337 30
+  s_75ce3ce7a0c8b2::t_1f2d5cb7bb3703 44
+docs/adr/0006-project-rules-win-verification-skill-is-the-projects.md
+  s_75ce3ce7a0c8b2::t_3a37c8dcc7f5dd 16
+docs/adr/0007-agents-act-as-an-agent-account-github-holds-the-gates.md
+  s_75ce3ce7a0c8b2::t_e3d15cbe0dd131 19-21
+docs/specs/friday-review.md
+  s_75ce3ce7a0c8b2::t_c4c892b62da609 332
+docs/specs/verification-skill.md
+  s_75ce3ce7a0c8b2::t_c4c892b62da609 228
+docs/specs/machine-setup.md
+  s_75ce3ce7a0c8b2::t_43b002fc8cc5b1 1-183
+GLOSSARY.md
+  s_75ce3ce7a0c8b2::t_ce58c751cedf29 91-98
+docs/specs/entry-command.md
+  s_75ce3ce7a0c8b2::t_432a56e681d2c1 32
+  s_75ce3ce7a0c8b2::t_652b415d79a7dc 75-77
+  s_75ce3ce7a0c8b2::t_b8987d1d35f303 180
+docs/specs/friday-retro.md
+  s_75ce3ce7a0c8b2::t_c4c892b62da609 323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a382f553b85347f699aa4a90df29aa45b4526e4",
+  "prompts": {},
+  "sessions": {
+    "s_75ce3ce7a0c8b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "146ab948-a21f-4a7f-a7d8-8e2c270969ea",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
