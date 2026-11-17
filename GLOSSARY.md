@@ -88,6 +88,14 @@ _Avoid_: project profile, project config, project notes
 A place where a project's own rules stop or change a step of Friday's process, such as a project that asks before every commit. The project's rule wins, and Somya hears of the conflict before the step runs.
 _Avoid_: clash, override
 
+**Switch-on**:
+Making a repo a Friday project: Somya runs the mechanical steps, then the first session scans for Rule conflicts, proposes the Pause paths and offers the Verification skill. Switching off pauses Friday and keeps everything switch-on set up; leaving Friday for good is a separate list of steps.
+_Avoid_: install, onboarding, enable
+
+**Health report**:
+The latest record of whether Somya's machine and each Friday project still have everything Friday relies on. A failure in it stops Fleets and Unattended runs, and only ever slows other work by one line.
+_Avoid_: doctor, status, diagnostics
+
 ### Design process
 
 **Surface**:

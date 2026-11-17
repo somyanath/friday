@@ -29,7 +29,7 @@
 
 | Kind | Skills |
 |---|---|
-| Playbook | the design skill, `friday-implement`, `friday-debugging`, `friday-unattended-run`, `friday-architect`, `friday-to-tickets`, `friday-pickup-note`, `friday-retro`, `matt-grill-with-docs`, `matt-to-spec`, `matt-wayfinder`, `matt-improve-codebase-architecture`, `pstack-how`, `pstack-ketchup`, `pstack-correct`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, `friday-merge`, and the weekly sweep and Upstream check from the fog |
+| Playbook | the design skill, `friday-implement`, `friday-debugging`, `friday-unattended-run`, `friday-architect`, `friday-to-tickets`, `friday-pickup-note`, `friday-retro`, `matt-grill-with-docs`, `matt-to-spec`, `matt-wayfinder`, `matt-improve-codebase-architecture`, `pstack-how`, `pstack-ketchup`, `pstack-correct`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, `friday-merge`, `friday-switch-on` (started by `/friday` while switch-on is unfinished, [`switch-on.md`](switch-on.md)), and the weekly sweep and Upstream check from the fog |
 | Reference skill | `friday-tdd`, `friday-review` (closed to Claude: only the Verdict command and a graph's final check run it, through Codex, [#24](https://github.com/somyanath/friday/issues/24)), `friday-pr`, `friday-prototype`, `friday-research`, `friday-writing-for-agents`, `matt-grilling`, `matt-domain-modeling`, `matt-codebase-design`, `matt-wizard`, `pstack-principles`, `pstack-typescript-best-practices`, `pstack-technical-writing`, `pstack-unslop`, `pstack-decision-trail`, `pstack-fan-out`, `pstack-visual-parity`, `pstack-in-your-own-words` |
 | Only Somya runs it | `pstack-sharpen`, `pstack-automate-me`, `matt-setup-ts-deep-modules`, `matt-wait-what`, and Emil's `emil-product-thinking` and `emil-ask-lapse`. `/friday` names them and never runs them. |
 
@@ -72,7 +72,9 @@ Each check is mentioned only when it changes what Friday will do.
 
 | Check | When it fails |
 |---|---|
-| A Project record exists | Friday isn't switched on here. Say so and stop. |
+| A Project record exists | Friday isn't switched on here. Print the command to run from a session in Friday's repo, with this project's path filled in (`! scripts/friday on <path>`), and stop ([`switch-on.md`](switch-on.md)). |
+| Switch-on is finished | Run `friday-switch-on` first (the Rule conflict scan, the `CODEOWNERS` PR, the offers), then the task. A changed Rule conflict fingerprint reruns the scan the same way. |
+| The latest health report | A `fail` blocks Fleets and Unattended runs, with the reason. Any other task gets one line and carries on; `needs-you` only ever gets one line. A missing report gets one line asking for `scripts/friday setup --check` ([`machine-setup.md`](machine-setup.md#the-health-report)). |
 | The Autonomy level | Sets how far Non-UI work runs. An Unattended run is refused, with the reason, in a project at attended. |
 | A Verification skill exists | The Route's first step becomes making one (`pstack-create-verification-skill`), as its own PR Somya reviews (ADR-0006), then the task. |
 | Fleets already running | A Surface waits while another Fleet runs, and any Fleet waits at the caps: 4 Variant sessions in Define, 3 in other Fleets (#12). |
@@ -175,7 +177,7 @@ Friday adds one, from [How does Friday improve itself?](https://github.com/somya
 
 ## Friday's own repo
 
-- **Switched on** like any project, so `/friday` routes upkeep there.
+- **Switched on** like any project, so `/friday` routes upkeep there. It takes the private path: no ruleset and no `CODEOWNERS`, and Matt's plugin goes off there only once the `matt-` copies are built ([`switch-on.md`](switch-on.md#fridays-own-repo)).
 - **Autonomy fixed at attended,** never raised. Nearly every change there edits Friday's skills, hooks or rules, which decide how all later work is checked.
 - **Surfaces** are added as they are designed, as in any project.
 - **No Verification skill** until the repo has an app that runs, so that check is skipped. Proving that a skill change works is the map's **Proving skills work** fog.

@@ -225,7 +225,7 @@ pstack's pass stays: index hygiene, a source wave, reconcile, a live pass, triag
 
 ## Left to other tickets
 
-- [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29): Chrome and Playwright's ffmpeg on each machine.
+- [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29): Chrome and Playwright's ffmpeg on each machine (now in [`machine-setup.md`](machine-setup.md)).
 - [Which recurring jobs does Friday run, on which mechanism, and what does the weekly sweep do?](https://github.com/somyanath/friday/issues/35):
   - when the full map runs;
   - when the maintenance pass runs;

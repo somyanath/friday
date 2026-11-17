@@ -27,7 +27,7 @@ Out of scope: Somya's `notemaker`, the Figma plugin, the synced claude.ai skills
 | pstack subagents (2) | 2 cut |
 | Emil (43) | 40 kept (32 called, 6 read, 2 run only by Somya), 3 cut |
 
-Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copies, plus the design skill, the entry command and the setup pieces still in the fog. The 14th, `friday-merge`, was the merge step from the fog until [#24](https://github.com/somyanath/friday/issues/24) gave it a spec.
+Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copies, plus the design skill, the entry command, and the setup scripts in [`machine-setup.md`](machine-setup.md) and [`switch-on.md`](switch-on.md). The 14th, `friday-merge`, was the merge step from the fog until [#24](https://github.com/somyanath/friday/issues/24) gave it a spec. The 15th, `friday-switch-on`, is the switch-on playbook, given its spec in [#29](https://github.com/somyanath/friday/issues/29).
 
 ## How to read the tables
 
@@ -41,7 +41,7 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **off:** `"off"`.
   - No Emil skill is **auto**.
   - In Codex, which has only on and off, called means on, and read, Somya and off mean `enabled = false` in `[[skills.config]]`.
-  - The switch-on block writes these settings per Friday project; this column may become JSON when the scripts are built.
+  - `scripts/friday on` writes the Claude Code settings into each Friday project's block ([`switch-on.md`](switch-on.md)). The Codex entries are written once per machine by `scripts/friday setup` ([`machine-setup.md`](machine-setup.md)), because Codex reads `[[skills.config]]` only from user config. This column may become JSON when the scripts are built.
 
 ## Rules for every owned copy
 
@@ -77,7 +77,7 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | Piece | Cluster | Place | Ruling | As | Reason |
 |---|---|---|---|---|---|
 | `ask-matt` | Routers and setup | none | Replace | entry command | Friday's single entry command replaces every router |
-| `setup-matt-pocock-skills` | Routers and setup | Friday upkeep | Replace | switch-on playbook | The owned Matt skills still need `docs/agents/` in every project |
+| `setup-matt-pocock-skills` | Routers and setup | Friday upkeep | Replace | `friday-switch-on` and `scripts/friday on` | Its labels move to `scripts/friday on`. Its `docs/agents/` is no longer written: the `matt-` copies state GitHub's issue conventions themselves ([#29](https://github.com/somyanath/friday/issues/29)) |
 | `tdd` | TDD | Non-UI work, Refinement | Merge | `friday-tdd` | Same red-green loop as pstack's |
 | `prototype` | Prototype | Refinement, Non-UI work, Friday upkeep | Merge | `friday-prototype` | Its logic branch survives; UI questions go to `emil-prototype` |
 | `code-review` | Review | Non-UI work, Deliver, Refinement | Merge | `friday-review` | Same job as `interrogate` |
@@ -521,6 +521,17 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **Background session:** starts one only if `claude --bg` is confirmed at build time.
 - **Calls:** none.
 
+### `friday-switch-on`
+
+- **Spec:** [`switch-on.md`](switch-on.md) ([#29](https://github.com/somyanath/friday/issues/29)). Until then this was the switch-on playbook in the fog.
+- **Built from:** Matt `setup-matt-pocock-skills`, and the switch-on steps of [#17](https://github.com/somyanath/friday/issues/17) and [#19](https://github.com/somyanath/friday/issues/19).
+- **Place:** Friday upkeep.
+- **Must do:**
+  - **Runs after `scripts/friday on`,** which Somya runs and which does every mechanical and GitHub admin step. `/friday` starts this Playbook while the Project record says switch-on isn't finished.
+  - **The judgement steps:** the Rule conflict scan, including other rulesets' stricter rules; the Pause paths as a `CODEOWNERS` PR; the Verification skill offer; the Design language offer.
+  - **Writes nothing of Friday into the project:** no `docs/agents/`, no edits to `CLAUDE.md` or `AGENTS.md` (ADR-0006).
+- **Calls:** `friday-pr`, `pstack-create-verification-skill`, `emil-design-system-docs`.
+
 ## Owned copies with edits
 
 | Skill | Edits and must-dos |
@@ -547,6 +558,8 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `pstack-typescript-best-practices` | Loads for `.ts` and `.tsx` files and starts from `type-system-discipline` in `pstack-principles`. A project's own rules win. On a component's props, `emil-component-design` decides the API and this skill only how it is typed, never adding or renaming a prop (ADR-0008). |
 | `pstack-visual-parity` | Proves a change alters nothing a user sees, by a pixel diff against screenshots taken first. |
 
+**Every `matt-` copy** that reads `docs/agents/`, or tells Somya to run `setup-matt-pocock-skills`, states GitHub's issue conventions itself instead, taken from Friday's repo's `docs/agents/issue-tracker.md` and `domain.md`, so no project needs those files ([#29](https://github.com/somyanath/friday/issues/29)).
+
 ## What other Friday pieces receive
 
 - **Entry command** ([#11](https://github.com/somyanath/friday/issues/11); decided in [`entry-command.md`](entry-command.md), which also sorts every kept skill into Playbook or Reference skill, ADR-0009):
@@ -572,8 +585,10 @@ Friday ends up with 14 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
     - Builders list conflicts with their brief in the Handoff.
     - Every disagreement between two Emil skills goes into the Decision trail.
     - The Design language is written with `emil-design-system-docs`, plus motion rules the design skill supplies.
-- **Switch-on playbook:**
-  - It replaces `setup-matt-pocock-skills`, writing `docs/agents/` and creating the issue labels (including wayfinder's). AGENTS.md stays the main file, with CLAUDE.md pointing to it.
-  - It writes the `skillOverrides` block for Emil's skills, and Codex's `[[skills.config]]` entries.
+- **Switch-on playbook** (`friday-switch-on`, with `scripts/friday on`; decided in [`switch-on.md`](switch-on.md), [#29](https://github.com/somyanath/friday/issues/29)):
+  - It replaces `setup-matt-pocock-skills`. `scripts/friday on` creates the issue labels, including wayfinder's, and writes the `skillOverrides` block for Emil's skills.
+  - It writes no `docs/agents/` and never edits a project's `CLAUDE.md` or `AGENTS.md` (ADR-0006). The `matt-` copies carry GitHub's issue conventions, including wayfinder's sub-issue and dependency steps, so they need no per-project file.
+  - Codex's `[[skills.config]]` entries are written once per machine by `scripts/friday setup` ([`machine-setup.md`](machine-setup.md)).
+  - In Friday's own repo, `docs/agents/` and the "Agent skills" block in `AGENTS.md` stay while Matt's installed skills read them, and go in the PR that turns Matt's plugin off there.
 - **Weekly sweep** (fog), from `worktree-cleanup`: list old worktrees, show any uncommitted work before deleting, and take `--dry-run`.
 - **Emil reinstall check:** its list holds every kept and cut Emil skill above, including the paths of the six read by path.

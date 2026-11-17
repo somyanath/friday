@@ -329,7 +329,7 @@ It posts no Verdict. Fixes that come out of it don't trigger another whole-graph
 - **[What do friday-to-tickets, friday-architect and friday-research do, step by step?](https://github.com/somyanath/friday/issues/28):**
   - `friday-to-tickets` writes each ticket's scenario words (the user path and the expected result), or "no new user path";
   - `friday-architect` records whether its cross-judge recommended a different design, and which tickets get `contested`.
-- **[What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29):**
+- **[What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29)** (now in [`machine-setup.md`](machine-setup.md) and [`switch-on.md`](switch-on.md)):
   - register the App with Checks (read and write) and Metadata (read), and install it on every project and on Friday's own repo;
   - the Keychain item for its key;
   - the managed deny rules on the plugin folder and on reading the key;

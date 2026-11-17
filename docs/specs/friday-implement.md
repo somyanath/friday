@@ -235,7 +235,7 @@ A missing feature or a real bug found on the way is split out as its own ticket.
   - the effort each session runs at.
   - Also: a coordinating session that must merge (unattended to merge) can't be a background session, because background sessions never merge (ADR-0007).
 - **[What do friday-to-tickets, friday-architect and friday-research do, step by step?](https://github.com/somyanath/friday/issues/28):** `friday-to-tickets` adds a blocking link between tickets that touch the same shared file.
-- **[What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29):**
+- **[What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29)** (now in [`switch-on.md`](switch-on.md) and [`machine-setup.md`](machine-setup.md)):
   - each project's squash message set to "PR title and description";
   - a `stuck` label;
   - gh 2.99 or later on every machine, for `--attach`.
