@@ -77,7 +77,7 @@ metadata:
 
    - **Can't list the facts:** it isn't research. Write `skip: research (no listable facts)`, and it becomes a grilling question or a `pstack-how` question.
    - **More than 6 facts, or two unrelated decisions:** the caller splits them into several briefs, one helper each, all started in one message. The caller splits, because a helper never starts another one (no nesting).
-2. **Start the helper:** a background subagent on Sonnet 5.5, with worktree isolation. Its prompt is `agent-prompt.md` plus the brief. The calling session carries on.
+2. **Start the helper:** a background subagent on Sonnet 5.5, with worktree isolation and a fresh context window. It never starts as a fork of the calling session, which would hand it the whole conversation (Matt's `research`, [mattpocock/skills#1341](https://github.com/mattpocock/skills/pull/1341)). Its prompt is `agent-prompt.md` plus the brief. The calling session carries on.
 3. **The helper:**
    1. **Branch:** creates `research/<slug>` from `main` in its worktree.
    2. **Reads only primary sources:**

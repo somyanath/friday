@@ -14,7 +14,7 @@
 
 | Upstream | Piece | What Friday takes |
 |---|---|---|
-| Matt | `tdd`, with `tests.md` and `mocking.md` | The red-green loop one test at a time, seams, mocking only at system boundaries, the anti-patterns, no refactor step |
+| Matt | `tdd`, with `tests.md` and `mocking.md` | The red-green loop one test at a time, seams with a note on what each catches and misses, mocking only at system boundaries, the anti-patterns, no refactor step |
 | pstack | `tdd` | The skip gate, the guards, before-and-after evidence in the reply |
 | pstack | `principle-test-behavior-not-implementation` | The two imagined edits; expected values come from the requirement |
 
@@ -56,6 +56,7 @@ metadata:
 A seam is the public boundary a test works through, where behaviour can be seen without reaching inside.
 
 - **From the ticket:** agreed with Somya at `matt-to-spec` or in the grilling.
+- **Each proposed seam comes with a one-line note** on what a test there catches and what it misses, so picking between seams isn't a guess (Matt's `tdd`, [mattpocock/skills#1192](https://github.com/mattpocock/skills/pull/1192)).
 - **Run directly, with no seams in the ticket:** it asks Somya "what's the public interface, and which seams should we test?", and writes no test at an unconfirmed seam.
 - **In an Unattended run with no seams:** the agent picks them and records them in the Decision trail, and the Verifier checks them.
 

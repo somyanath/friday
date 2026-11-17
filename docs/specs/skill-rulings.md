@@ -6,13 +6,15 @@ A Ruling for every piece of the three upstreams Friday draws on, and a must-do l
 
 ## Versions judged
 
-These are the first reviewed-to points for the Upstream check and the baseline for the Emil reinstall check (ADR-0002).
+These are the reviewed-to points for the Upstream check and the baseline for the Emil reinstall check (ADR-0002).
 
 | Upstream | Version | Pieces |
 |---|---|---|
-| Matt Pocock's skills | v1.3.1 (plugin cache `mattpocock-skills/1.3.1`) | 38: 20 engineering, 7 productivity, 7 in-progress, 4 misc |
-| pstack | `github.com/cursor/plugins` at `88d47514b82e7c44f00f2b2a72ff6dd12158038c` (pstack 0.15.29) | 32 workflow skills, 23 playbooks, 24 principles, 2 subagents. The benny automation pack is left out. |
+| Matt Pocock's skills | `github.com/mattpocock/skills` at `5863806dd4e15c63174bee4e7515a4256792ecfa` (2026-11-12, after v1.3.2) | 39: 20 engineering, 7 productivity, 8 in-progress, 4 misc |
+| pstack | `github.com/cursor/plugins` at `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` (pstack 0.15.42) | 34 workflow skills, 23 playbooks, 24 principles, 2 subagents. The benny automation pack is left out. |
 | Emil Kowalski's skills | As installed in `~/.claude/skills` on 2026-10-21 | 43: 28 `emil-*` (aiforui) and 15 from animations.dev |
+
+Matt and pstack were first judged at v1.3.1 (`4588b32`, plugin cache `mattpocock-skills/1.3.1`) and at `88d47514b82e7c44f00f2b2a72ff6dd12158038c` (pstack 0.15.29). Both moved to the versions above on 2026-11-17 in [What do Matt's and pstack's changes since the judged versions change in Friday?](https://github.com/somyanath/friday/issues/36), which ruled on every change in between ([Changes ruled when the versions moved](#changes-ruled-when-the-versions-moved)). The specs' `metadata.upstreams` lines still name the first versions until [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30) settles the provenance format.
 
 Out of scope: Somya's `notemaker`, the Figma plugin, the synced claude.ai skills, Claude Code's bundled skills and cursor-team-kit. They stay on as Somya's personal kit and Friday never calls them; a trigger clash with one belongs to the **Proving skills work** fog.
 
@@ -20,8 +22,8 @@ Out of scope: Somya's `notemaker`, the Figma plugin, the synced claude.ai skills
 
 | Upstream | Outcome |
 |---|---|
-| Matt (38) | 10 kept as `matt-` copies, 14 merged into `friday-` skills, 2 replaced, 12 cut |
-| pstack workflow skills (32) | 12 kept as `pstack-` copies, 2 merged into `pstack-how`, 8 merged into `friday-` skills, 2 replaced, 8 cut |
+| Matt (39) | 10 kept as `matt-` copies, 14 merged into `friday-` skills, 2 replaced, 13 cut |
+| pstack workflow skills (34) | 12 kept as `pstack-` copies, 2 merged into `pstack-how`, 8 merged into `friday-` skills, 2 replaced, 10 cut |
 | pstack playbooks (23) | 1 kept, 21 merged, 1 cut |
 | pstack principles (24) | 18 kept in `pstack-principles`, 5 merged into the one skill that uses each, 1 cut |
 | pstack subagents (2) | 2 cut |
@@ -72,7 +74,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ---
 
-## Matt Pocock (38)
+## Matt Pocock (39)
 
 | Piece | Cluster | Place | Ruling | As | Reason |
 |---|---|---|---|---|---|
@@ -114,10 +116,11 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `setup-pre-commit` | No counterpart | none | Cut | | Its hook would refuse commits Friday makes on purpose, such as a failing test committed before its fix. It slows every small commit, can be skipped with `--no-verify`, and can add a second formatter. GitHub's required checks are what hold merges (ADR-0007), and each project owns its checks (ADR-0006). |
 | `migrate-to-shoehorn` | No counterpart | none | Cut | | Moves tests to Matt's own TypeScript library |
 | `scaffold-exercises` | No counterpart | none | Cut | | Builds exercises for Matt's course CLI |
+| `software-factory` | No counterpart | none | Cut | | New since v1.3.1 and still in progress upstream: a vocabulary for designing an agent system on remote infrastructure. It clashes with the glossary, avoiding "job" and "session", which Friday's Route and Host session use. Its surveys of runners, ticket trackers, git hosts and observability tools are reading for [Which recurring jobs does Friday run, on which mechanism, and what does the weekly sweep do?](https://github.com/somyanath/friday/issues/35). |
 
 ## pstack
 
-### Workflow skills (32)
+### Workflow skills (34)
 
 | Piece | Cluster | Place | Ruling | As | Reason |
 |---|---|---|---|---|---|
@@ -153,6 +156,8 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `typescript-best-practices` | No counterpart | Define, Deliver, Refinement, Non-UI work | Keep | `pstack-typescript-best-practices` | TypeScript rules for `.ts` and `.tsx` files |
 | `no-comments` | No counterpart | none | Cut | | How a project uses comments is its own rule (ADR-0006). `friday-review` reads that rule, and `emil-unslop-code` follows the codebase's own style. |
 | `make-bot-ui` | No counterpart | none | Cut | | Works only in Cursor (a Grok Bot woken through a Cursor webhook) |
+| `statechart` | Verification | none | Cut | | New since `88d4751`. It checks TLA+ models and draws them as charts: the model checking `create-formal-verification-skill` was cut for, and it needs Java and the TLA+ tools. |
+| `ketchup-video` | Restate | none | Cut | | New since `88d4751`. It renders the catch-up as a subtitled video. Friday has no video renderer, and `pstack-ketchup` already drops `/visualize`. |
 
 ### Playbooks (23)
 
@@ -558,7 +563,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `pstack-typescript-best-practices` | Loads for `.ts` and `.tsx` files and starts from `type-system-discipline` in `pstack-principles`. A project's own rules win. On a component's props, `emil-component-design` decides the API and this skill only how it is typed, never adding or renaming a prop (ADR-0008). |
 | `pstack-visual-parity` | Proves a change alters nothing a user sees, by a pixel diff against screenshots taken first. |
 
-**Every `matt-` copy** that reads `docs/agents/`, or tells Somya to run `setup-matt-pocock-skills`, states GitHub's issue conventions itself instead, taken from Friday's repo's `docs/agents/issue-tracker.md` and `domain.md`, so no project needs those files ([#29](https://github.com/somyanath/friday/issues/29)).
+**Every `matt-` copy** that reads `docs/agents/`, or tells Somya to run `setup-matt-pocock-skills`, states GitHub's issue conventions itself instead, so no project needs those files ([#29](https://github.com/somyanath/friday/issues/29)). The text comes from Matt's own templates at the judged version, `setup-matt-pocock-skills/issue-tracker-github.md` and `domain.md`, not from Friday's repo's `docs/agents/`, which holds their older v1.3.1 output. That way the copies carry Matt's later fixes, such as commenting before closing and checking the target repo before filing, and an Upstream check sees his next changes to the templates ([#36](https://github.com/somyanath/friday/issues/36)). They use `gh`'s own sub-issue and blocking flags (`--parent`, `--add-sub-issue`, `--blocked-by`, `--add-blocked-by`), since setup requires gh 2.99.
 
 ## What other Friday pieces receive
 
@@ -569,6 +574,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
     - evidence goes in the same sentence as the claim
     - "no" is an acceptable answer
     - the gates and the Always-pause list stop a run
+  - It takes one line of `poteto-mode`'s newer first-message rule: if the evidence rules out the change Somya approved, show it and stop ([#36](https://github.com/somyanath/friday/issues/36)). The restate and the other specs already cover the rest of that rule, except "don't wait for confirmation", which Friday's one yes overrides.
   - It follows Matt's order at a phase boundary: continue, `/clear`, Pickup note, subagent, `/compact`.
   - It knows the user-only skills exist, and reads a skill's file before describing it.
   - It routes all work; inside UI work, the design skill picks Emil's skills.
@@ -592,3 +598,47 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - In Friday's own repo, `docs/agents/` and the "Agent skills" block in `AGENTS.md` stay while Matt's installed skills read them, and go in the PR that turns Matt's plugin off there.
 - **Weekly sweep** (fog), from `worktree-cleanup`: list old worktrees, show any uncommitted work before deleting, and take `--dry-run`.
 - **Emil reinstall check:** its list holds every kept and cut Emil skill above, including the paths of the six read by path.
+
+## Changes ruled when the versions moved
+
+Decided (2026-11-17) in [What do Matt's and pstack's changes since the judged versions change in Friday?](https://github.com/somyanath/friday/issues/36). One row per change between the first and the current [versions judged](#versions-judged). An **Adopt** row on a `matt-` or `pstack-` copy needs no edit, because the copy is built from the current version. Version bumps, pstack's generated Claude Code tree, CI, and fixes to scripts Friday doesn't use are plumbing and aren't listed.
+
+### Matt: `4588b32` (v1.3.1) to `5863806`
+
+| Change | Ruling | Where it lands |
+|---|---|---|
+| Start every subagent with a fresh context window, not a fork of the parent's conversation ([#1341](https://github.com/mattpocock/skills/pull/1341)) | Adopt | The `matt-` copies of `codebase-design`, `improve-codebase-architecture`, `wayfinder` and `grilling`; the helper in [`friday-research`](friday-research.md) and seats 1 and 2 in [`friday-architect`](friday-architect.md) |
+| `grilling` words each question so "yes" accepts the recommendation ([#1193](https://github.com/mattpocock/skills/pull/1193)) | Adopt | `matt-grilling` |
+| `tdd` gives each proposed seam a one-line note on what it catches and what it misses ([#1192](https://github.com/mattpocock/skills/pull/1192)) | Adopt | [`friday-tdd`](friday-tdd.md#seams) |
+| `code-review` searches the repo for every standards file; `CODING_STANDARDS.md` and `CONTRIBUTING.md` must be on the list when they exist ([#1208](https://github.com/mattpocock/skills/pull/1208)) | Adopt | [`friday-review`](friday-review.md)'s inputs |
+| `wayfinder`: only `wayfinder:` labels, no placeholder references, research branches pushed with no PR ([#1181](https://github.com/mattpocock/skills/pull/1181)) | Adopt | `matt-wayfinder` |
+| `wizard`: template fixes, including single-quoted `.env` values so secrets with `$`, `#` or quotes survive ([#1198](https://github.com/mattpocock/skills/pull/1198), [#1237](https://github.com/mattpocock/skills/pull/1237)) | Adopt | `matt-wizard`, which `scripts/friday wizard` is built with |
+| The GitHub tracker template: comment, then close, because `gh issue close --comment` drops the comment on a closed issue; check the target repo before filing; read issues with `--json`; `gh`'s own sub-issue and blocking flags ([#1228](https://github.com/mattpocock/skills/pull/1228), [#1197](https://github.com/mattpocock/skills/pull/1197), [#1187](https://github.com/mattpocock/skills/pull/1187), [#1169](https://github.com/mattpocock/skills/pull/1169)) | Adopt | The `matt-` copies' issue conventions, now taken from Matt's template ([above](#owned-copies-with-edits)) |
+| `setup-matt-pocock-skills` wires a git remote first and creates missing labels ([#1228](https://github.com/mattpocock/skills/pull/1228), [#1197](https://github.com/mattpocock/skills/pull/1197)) | Already covered | [`switch-on.md`](switch-on.md): its first check needs a GitHub remote, and step 5 creates missing labels |
+| `diagnosing-bugs` diffs a forced mutation against a pristine copy before trusting the red ([#1209](https://github.com/mattpocock/skills/pull/1209)) | Hand off | [What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27) |
+| `claude-handoff` saves the summary to a file and passes it as `-- "$(cat <file>)"`, so the shell expands nothing in it ([#1185](https://github.com/mattpocock/skills/pull/1185)) | Hand off | [How does work carry across sessions, and does Friday need a memory store?](https://github.com/somyanath/friday/issues/31) |
+| `chief-of-staff` keeps its memory in a dated, commit-cited wiki ([#1304](https://github.com/mattpocock/skills/pull/1304), [#1363](https://github.com/mattpocock/skills/pull/1363)) | Hand off | The same ticket. Its "decide yourself which candidates are worth pursuing, then pursue them" after a retro is skipped: Friday improves only by proposal ([`friday-retro`](friday-retro.md)). |
+| `implement` fetches the ticket and states its title ([#1196](https://github.com/mattpocock/skills/pull/1196)); `implement-spec` starts a fresh implementer per ticket ([#1342](https://github.com/mattpocock/skills/pull/1342)); `to-tickets` files sub-issues ([#1188](https://github.com/mattpocock/skills/pull/1188)); `ask-matt` reads a skill before describing it ([#1194](https://github.com/mattpocock/skills/pull/1194)) | Already covered | [`friday-implement`](friday-implement.md), where each ticket is its own Fleet session (ADR-0012); [`friday-to-tickets`](friday-to-tickets.md); the entry command |
+| `handoff` resolves the temp folder the same way every run ([#1184](https://github.com/mattpocock/skills/pull/1184)) | Skip | `friday-pickup-note` keeps the note in the Project record |
+| `teach` | Skip | A cut piece |
+| **New:** `software-factory` ([#1316](https://github.com/mattpocock/skills/pull/1316)) | Cut | [Matt's table](#matt-pocock-39) |
+
+### pstack: `88d4751` to `bf0c7cd`
+
+| Change | Ruling | Where it lands |
+|---|---|---|
+| `interrogate` keeps only findings a run proves, and `autopilot-full` blocks a PR only for a problem shown at its head, not one its base already has ([#986](https://github.com/cursor/plugins/pull/986)) | New ticket | [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37) |
+| `how` becomes one subagent that explores and explains, and its explorer and explainer prompts are deleted ([#1236](https://github.com/cursor/plugins/pull/1236)) | Skip | `pstack-how` is Friday's own merge, designed in [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30). The headings it took from those prompts become Friday's own text. |
+| `why` shrinks to one short file without its confidence tiers ([#1236](https://github.com/cursor/plugins/pull/1236)) | Skip | A cut piece. `friday-research` keeps the tiers, and its new history rule goes to the same ticket. |
+| `poteto-mode`'s first-message rule: restate the goal, the problem and the smallest expected change; don't wait; stop if the evidence rules out the change; restate the goal in briefs, PRs and final reports ([#986](https://github.com/cursor/plugins/pull/986)) | Adapt | Only the stop rule, in the [entry command](entry-command.md#the-route-line-and-the-restate). The restate, the Builder prompt, the ticket, `friday-pr`'s `## Why` and the Pickup note already cover the rest. Friday waits for Somya's yes, and a guessed change before tracing would anchor a bug fix. |
+| `orchestrate` deletes its brief template, ledger and scripts, and adds Topology and Supervision rules ([#1043](https://github.com/cursor/plugins/pull/1043)) | Skip the deletions; hand off the rules | [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26) |
+| `autonomous-run`: "Mid-run discoveries that support the goal are yours" ([#986](https://github.com/cursor/plugins/pull/986)) | Hand off | The same ticket |
+| Explain the Number: name the result that would change a decision, and the noise floor, before the run ([#986](https://github.com/cursor/plugins/pull/986)) | Adopt | `pstack-principles`; also told to [How does Friday prove its skills trigger when they should and improve results?](https://github.com/somyanath/friday/issues/34) |
+| `sharpen`'s rewritten prompt asks the agent to prototype any choice an experiment can settle ([#1236](https://github.com/cursor/plugins/pull/1236)) | Adopt | `pstack-sharpen` |
+| `swarm` renumbers Phase A and fixes a dangling reference ([#807](https://github.com/cursor/plugins/pull/807)); `blast-radius` and `teach` drop their references to `why` ([#1236](https://github.com/cursor/plugins/pull/1236)) | Adopt | `pstack-fan-out`, `friday-review`, `pstack-how` |
+| `autopilot-stack` becomes `autopilot-full` without the merge ([#986](https://github.com/cursor/plugins/pull/986)); `reflect` never edits the plugin cache and never pushes ([#800](https://github.com/cursor/plugins/pull/800)); `arena`'s judge never comes from the parent's vendor ([#986](https://github.com/cursor/plugins/pull/986)) | Already covered | `friday-implement`, `friday-retro`, `friday-architect` |
+| Fix-round tweaks: rebase when a known concurrent change to the same files lands, push each finished unit before the next, no verifier for a wording-only change ([#986](https://github.com/cursor/plugins/pull/986)) | Skip | GitHub's ruleset requires up-to-date branches, and every PR gets a Verdict |
+| New default models: Fable 5.2, Opus 5.5 and Gemini 4 Carbon, with Grok removed ([#1236](https://github.com/cursor/plugins/pull/1236)) | Plumbing | ADR-0001 sets Friday's models |
+| A docs note that Claude Code leaves auto-update off for third-party marketplaces ([#806](https://github.com/cursor/plugins/pull/806)) | Adopt | [`machine-setup.md`](machine-setup.md#how-friday-updates-arrive): `autoUpdate` in managed settings, and no `version` in Friday's plugin |
+| Changes to cut pieces: `create-formal-verification-skill`, `recall`, `no-comments`, `comment-sicko`, `setup-pstack`, `poteto-help` | Skip | None removes the reason for the cut |
+| **New:** `statechart`, `ketchup-video` | Cut | [pstack's table](#workflow-skills-34) |

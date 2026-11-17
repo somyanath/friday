@@ -64,6 +64,7 @@ Route: Refinement · bug · one session → design skill (Refinement path) → S
 - **The restate** (`pstack-in-your-own-words`) runs on every Route that writes code or spends a Fan-out, a Fleet or an Unattended run. It goes in the same message as the Route line, and Somya's one yes covers both.
 - **Skipped** for read-only Routes, and when Somya's message already names the exact change: `skip: restate (change named exactly)`.
 - **Never skipped** before an Unattended run that Somya starts.
+- **Somya's yes approves the change as restated.** If the evidence later rules that change out, the agent shows the evidence and stops, rather than building it anyway or swapping in another change on its own. For example, Somya asks to raise a cron job's timeout, and tracing shows a deadlock that a longer timeout would only delay (`poteto-mode`, [cursor/plugins#986](https://github.com/cursor/plugins/pull/986); [#36](https://github.com/somyanath/friday/issues/36)). How a stop is reported in a Fleet session or an Unattended run belongs to [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26).
 - **In a session Friday started** (a Fleet session), the Route line is printed without waiting and the restate is skipped: `skip: restate (Finish condition approved on the ticket)`.
 
 ## Checks before routing

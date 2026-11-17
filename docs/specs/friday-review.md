@@ -17,7 +17,7 @@
 
 | Upstream | Piece | What Friday takes |
 |---|---|---|
-| Matt | `code-review` | Standards and spec as separate calls, never merged or reranked; Fowler's smell baseline, with repo standards overriding it; failing early on a bad ref or an empty diff |
+| Matt | `code-review` | Standards and spec as separate calls, never merged or reranked; Fowler's smell baseline, with repo standards overriding it; failing early on a bad ref or an empty diff; searching the repo for every standards file |
 | pstack | `interrogate` | Lead judgment's four buckets, nitpick gravity, hypothetical vs actual; a seat from a second model when the design is contested (`feature` step 7) |
 | pstack | `blast-radius` | Merge Danger: the one fact the change is safe because of, proven on its proof ladder; the features the change touches |
 | pstack | `shipping` playbook | Only a verdict from an agent that didn't write the code counts; a verdict carries when `git patch-id` is unchanged |
@@ -82,7 +82,8 @@ metadata:
 5. **Gather the inputs** into a new evidence folder. The seats have no network, so everything they read is written there first:
    - the issue, the spec issue it links, the PR body and the diff;
    - the Decision trail;
-   - the scenario file's diff since its first commit.
+   - the scenario file's diff since its first commit;
+   - the list of the repo's standards files: every file that documents how code should be written, found by searching the worktree. `CODING_STANDARDS.md` and `CONTRIBUTING.md` are always on it when they exist (Matt's `code-review`, [mattpocock/skills#1208](https://github.com/mattpocock/skills/pull/1208)).
 6. **Run the fixed steps.** Each touched app's Verification skill runs them, and no model is involved:
    1. `launch --prod`;
    2. `doctor`;
@@ -117,7 +118,7 @@ Each call is `codex exec -s read-only -c model_reasoning_effort=high --ephemeral
 
 | Call | Seats | Reads | Answers |
 |---|---|---|---|
-| **Standards** | Sol; Opus too on Contested work | The diff; the repo's documented standards and rules, such as its comment rule; Matt's smell baseline. On UI PRs, also `emil-ui-review`, plus `review-animations` when motion changed, read by path. | Findings in four buckets, each with `file:line` and the standard it cites |
+| **Standards** | Sol; Opus too on Contested work | The diff; the standards files on step 5's list, and the repo's rules, such as its comment rule; Matt's smell baseline. On UI PRs, also `emil-ui-review`, plus `review-animations` when motion changed, read by path. | Findings in four buckets, each with `file:line` and the standard it cites |
 | **Spec** | Sol; Opus too on Contested work | The diff; the issue's Finish condition and scenario words; the spec issue; the Live check's `result.json` and screenshots; the Decision trail; the scenario's diff since its first commit | Findings in four buckets, each quoting its spec line; whether the scenario was weakened |
 | **Merge Danger** | Sol | The diff; the PR's Merge Danger line; the Feature map's index | The door and blast radius checked against the code; the one fact the change is safe because of; the touched features whose map tests prove it; findings in four buckets |
 | **Touched failure** (only when a touched test fails) | Sol | That test's `result.json`; the ticket's words; the diff | Intended, regression, or can't tell |

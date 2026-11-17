@@ -96,6 +96,7 @@ metadata:
    | 3 | Sol, `codex exec` | Maximise flexibility: support many use cases and extension. |
    | 4 | Sol, `codex exec` | Ports and adapters for dependencies that cross the seam. When nothing crosses a seam, the bare task with no constraint, which is arena's way of getting variety from the model alone. |
 
+   - **Seats 1 and 2 start with a fresh context window,** never as a fork of the session. A fork carries the session's conversation, and with it the framing the four constraints are there to break (Matt's `codebase-design`, [mattpocock/skills#1341](https://github.com/mattpocock/skills/pull/1341)).
    - **Each draft gives Matt's five parts:**
      1. the interface: types, methods and parameters, plus invariants, ordering and error modes;
      2. a usage example;

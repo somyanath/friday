@@ -41,7 +41,7 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
 
 1. **Folders:** `~/.friday/` with `gh-agent/`, `gates/` and `verdicts/`.
 2. **Claude Code, user scope:**
-   - Friday's marketplace, from GitHub `somyanath/friday`, with auto-update on and the `friday` plugin **off** at user scope, since projects switch it on one by one ([#17](https://github.com/somyanath/friday/issues/17));
+   - Friday's marketplace, from GitHub `somyanath/friday`, with auto-update on ([how](#how-friday-updates-arrive)) and the `friday` plugin **off** at user scope, since projects switch it on one by one ([#17](https://github.com/somyanath/friday/issues/17));
    - `FRIDAY_CHECKOUT` in the user settings' `env`, pointing at this checkout, which is how sessions find the Project records.
 3. **Managed settings** (`/Library/Application Support/ClaudeCode/managed-settings.json`, needs the Mac password). See [Managed settings](#managed-settings).
 4. **Codex.** It sets only the keys it owns in `~/.codex/config.toml`:
@@ -98,6 +98,14 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
 - Apps: it never installs or upgrades Claude Code, Codex, gh, Chrome or Superset. Upgrading Codex in the middle of a Fleet would break running sessions.
 - `allowManagedHooksOnly`, never set: it would switch off Superset's status hooks and git-ai's checkpoints ([#19](https://github.com/somyanath/friday/issues/19)).
 
+## How Friday updates arrive
+
+Decided in [What do Matt's and pstack's changes since the judged versions change in Friday?](https://github.com/somyanath/friday/issues/36), from a pstack docs note ([cursor/plugins#806](https://github.com/cursor/plugins/pull/806)).
+
+- **Friday's plugin has no `version`,** in `plugin.json` or in its marketplace entry, so every commit on `main` is a new version. Claude Code hands out a new copy "only when the plugin's computed version differs", and with a version that is set but not bumped, users "don't receive" new commits ([Claude Code docs](https://code.claude.com/docs/en/plugins/host-marketplace#release-a-new-version)). Somya merges every Friday change, since Friday's repo stays at attended, so a release step would only be one more thing to remember.
+- **Auto-update is on** through the entry in [managed settings](#managed-settings). It runs in the background after a session starts. The next session to start loads the new copy, and a running session keeps its version until `/reload-plugins`.
+- **Codex** reads the `friday` plugin from its own copy of the marketplace. Whether that copy follows `main` is one of the [checks](#checks-to-run-before-relying-on-this) below.
+
 ## Managed settings
 
 Installed by setup, owned by an admin, so no agent can edit or remove them. Any existing keys in the file are kept.
@@ -108,6 +116,7 @@ Installed by setup, owned by an admin, so no agent can edit or remove them. Any 
   - **Edit and Write on the installed plugin's folders** (the marketplace clone and the plugin cache) ([#24](https://github.com/somyanath/friday/issues/24)).
   - **Reading the App's key directly** through `security` ([#24](https://github.com/somyanath/friday/issues/24)). The Verdict command reads it inside its own script.
   - **Running `scripts/friday`,** so agents can't run setup or switch a project on or off.
+- **Auto-update for Friday's marketplace:** its `extraKnownMarketplaces` entry carries `"autoUpdate": true`. Claude Code leaves background auto-update off for a marketplace added from GitHub, `marketplace.json` has no field to turn it on, and the only other switch is the `/plugin` menu ([Claude Code docs](https://code.claude.com/docs/en/plugins/host-marketplace#turn-on-auto-update)).
 - Bash patterns are a second net, easy to get around on purpose. The threat model accepts that a deliberate agent on Somya's machine can get past local rules, and GitHub is the backstop (ADR-0007).
 
 ## The health report
@@ -159,6 +168,7 @@ Nothing in projects, Claude Code or Superset needs touching: Superset only start
 - A `!` command can't show a `sudo` password prompt, so managed settings need a plain terminal. If `!` can prompt, that exception goes away.
 - Permission deny rules don't apply to Somya's `!` commands, so denying `scripts/friday` stops agents only.
 - Codex clones a private Claude-format marketplace with the machine's git credentials ([#17](https://github.com/somyanath/friday/issues/17)). Fallback: symlink Friday's knowledge skills into `~/.agents/skills`.
+- Codex refreshes its copy of Friday's marketplace when `main` moves, so Sol reads the same skill text as Claude. Fallback: `setup` refreshes the copy.
 - Superset's per-host agent command is stored where a script can edit it safely.
 - An App installed on "All repositories" covers repos created after it.
 - gh keeps the Agent account's token apart from Somya's when signed in under `GH_CONFIG_DIR`.

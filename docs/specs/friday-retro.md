@@ -217,7 +217,7 @@ Retro never fixes anything. Each approved row is a GitHub issue, and the fix is 
 | Code or tooling, such as saving dev server logs, or a slow Friday command | the project, or Friday's repo for Friday's own commands | `friday-implement` | `friday-merge` |
 
 - **Friday-level fixes run only with Somya present,** since Friday's repo is fixed at attended. Project fixes run at the project's Autonomy level, like any Non-UI job.
-- **A merged Friday fix reaches every project** through the plugin's auto-update from GitHub `main` ([install](https://github.com/somyanath/friday/issues/17)). A running session keeps the version it loaded until `/reload-plugins`; the next launch gets the new one.
+- **A merged Friday fix reaches every project** through the plugin's auto-update from GitHub `main`, which machine setup turns on ([how updates arrive](machine-setup.md#how-friday-updates-arrive)). A running session keeps the version it loaded until `/reload-plugins`; the next launch gets the new one.
 - **Proving that a skill fix changes what agents do** is for [How does Friday prove its skills trigger when they should and improve results?](https://github.com/somyanath/friday/issues/34). Until then, a skill fix is checked by `friday-writing-for-agents`' static checks and Sol's review.
 
 **Example:**
