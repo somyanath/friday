@@ -25,15 +25,14 @@
 name: friday-tdd
 description: Test-first red-green loop at agreed seams, for features and bug fixes. Use when writing code that changes behaviour, adding a regression test, or judging whether a test is worth writing.
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/tdd
-    - pstack 88d4751: skills/tdd, skills/principle-test-behavior-not-implementation
+  upstream-matt: "skills/engineering/tdd"
+  upstream-pstack: "pstack/skills/tdd, pstack/skills/principle-test-behavior-not-implementation"
 ---
 ```
 
 - **Open to Claude,** with a broad description, as Matt's is. Test-first at seams is Friday's default for code that changes behaviour, and the skip gate covers tests that aren't worth writing. pstack's version is user-only and covers bug fixes only.
 - **Codex:** no `agents/openai.yaml` policy, so Codex may start it too.
-- **Provenance** format and licence notices: [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30)
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 - **Skill folder:**
 
   ```

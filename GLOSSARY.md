@@ -257,7 +257,7 @@ A skill that lives in Friday and that Friday may change freely, whether copied f
 _Avoid_: fork, vendored skill
 
 **In-place skill**:
-An upstream skill Friday uses exactly as installed, never edited, copied or renamed.
+An upstream skill Friday uses exactly as installed, never edited, copied into Friday or renamed.
 _Avoid_: external skill, dependency
 
 **Upstream check**:

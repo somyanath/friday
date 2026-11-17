@@ -32,15 +32,14 @@
 name: friday-research
 description: Research a narrow question against primary sources in a background agent, and save cited findings with confidence tiers as one Markdown file on a research branch. Use when a decision needs facts from docs, APIs, specs or source code outside this repo.
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/research
-    - pstack 88d4751: why (references/epistemics.md)
+  upstream-matt: "skills/engineering/research"
+  upstream-pstack: "pstack/skills/why/references/epistemics.md@88d4751"
 ---
 ```
 
 - **Open to Claude,** as Matt's `research` is. That's why the description says "Use when".
 - **Codex:** `agents/openai.yaml` sets `policy: allow_implicit_invocation: false`, where Matt's sets no policy. Sol's calls in Friday run with no network and never do research, and Codex's skill listing has a budget of 2% of its context window ([skill-evals research](https://github.com/somyanath/friday/blob/research/skill-evals/docs/research/skill-evals.md)).
-- **Provenance** format and licence notices: [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30)
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 - **Skill folder:**
 
   ```

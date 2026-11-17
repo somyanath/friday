@@ -29,7 +29,7 @@
 
 | Kind | Skills |
 |---|---|
-| Playbook | the design skill, `friday-implement`, `friday-debugging`, `friday-unattended-run`, `friday-architect`, `friday-to-tickets`, `friday-pickup-note`, `friday-retro`, `matt-grill-with-docs`, `matt-to-spec`, `matt-wayfinder`, `matt-improve-codebase-architecture`, `pstack-how`, `pstack-ketchup`, `pstack-correct`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, `friday-merge`, `friday-switch-on` (started by `/friday` while switch-on is unfinished, [`switch-on.md`](switch-on.md)), and the weekly sweep and Upstream check from the fog |
+| Playbook | the design skill, `friday-implement`, `friday-debugging`, `friday-unattended-run`, `friday-architect`, `friday-to-tickets`, `friday-pickup-note`, `friday-retro`, `matt-grill-with-docs`, `matt-to-spec`, `matt-wayfinder`, `matt-improve-codebase-architecture`, `pstack-how`, `pstack-ketchup`, `pstack-correct`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, `friday-merge`, `friday-switch-on` (started by `/friday` while switch-on is unfinished, [`switch-on.md`](switch-on.md)), `friday-upstream-check` ([`friday-upstream-check.md`](friday-upstream-check.md)), and the weekly sweep from the fog |
 | Reference skill | `friday-tdd`, `friday-review` (closed to Claude: only the Verdict command and a graph's final check run it, through Codex, [#24](https://github.com/somyanath/friday/issues/24)), `friday-pr`, `friday-prototype`, `friday-research`, `friday-writing-for-agents`, `matt-grilling`, `matt-domain-modeling`, `matt-codebase-design`, `matt-wizard`, `pstack-principles`, `pstack-typescript-best-practices`, `pstack-technical-writing`, `pstack-unslop`, `pstack-decision-trail`, `pstack-fan-out`, `pstack-visual-parity`, `pstack-in-your-own-words` |
 | Only Somya runs it | `pstack-sharpen`, `pstack-automate-me`, `matt-setup-ts-deep-modules`, `matt-wait-what`, and Emil's `emil-product-thinking` and `emil-ask-lapse`. `/friday` names them and never runs them. |
 
@@ -93,7 +93,7 @@ Each check is mentioned only when it changes what Friday will do.
 
 | Somya types something like | Playbook |
 |---|---|
-| "how does X work", "why is it built like this", "should we do X or Y" | `pstack-how`. A choice between options ends with a trade-off table. |
+| "how does X work", "why is it built like this", "should we do X or Y" | `pstack-how` ([spec](pstack-how.md)). A choice between options ends with a trade-off table. |
 | "research X" (docs, APIs, anything outside the repo) | `friday-research`, run in a background subagent |
 | "catch me up" | `pstack-ketchup` |
 | a question about Friday | `/friday` answers it itself |
@@ -134,7 +134,7 @@ Every UI Route goes into the design skill, which picks Emil's skills (ADR-0008).
 
 | Task | Playbook |
 |---|---|
-| "check the upstreams" | the Upstream check (ADR-0002) |
+| "check the upstreams", "check pstack" | `friday-upstream-check`, the Upstream check (ADR-0002, [spec](friday-upstream-check.md)) |
 | writing or editing a skill or agent doc | `friday-writing-for-agents` |
 | making or fixing a project's Verification skill | `pstack-create-verification-skill`, `pstack-maintain-verification-skill` |
 | cleaning up worktrees | the weekly sweep |

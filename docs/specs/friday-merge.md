@@ -29,8 +29,7 @@ description: Merge a Ready PR of Non-UI work, as far as the project's Autonomy l
 argument-hint: "<PR link | number>"
 disable-model-invocation: true
 metadata:
-  upstreams:
-    - pstack 88d4751: poteto-mode/playbooks/shipping, poteto-mode/playbooks/autopilot-full
+  upstream-pstack: "pstack/skills/poteto-mode/playbooks/shipping.md, pstack/skills/poteto-mode/playbooks/autopilot-full.md"
 ---
 ```
 

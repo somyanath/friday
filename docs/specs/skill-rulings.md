@@ -6,15 +6,15 @@ A Ruling for every piece of the three upstreams Friday draws on, and a must-do l
 
 ## Versions judged
 
-These are the reviewed-to points for the Upstream check and the baseline for the Emil reinstall check (ADR-0002).
+These are the reviewed-to points for the Upstream check and the baseline for its Emil section (ADR-0002). Once built, they live in `upstreams.json` and this table points there ([`friday-upstream-check.md`](friday-upstream-check.md#the-record-upstreamsjson)).
 
 | Upstream | Version | Pieces |
 |---|---|---|
 | Matt Pocock's skills | `github.com/mattpocock/skills` at `5863806dd4e15c63174bee4e7515a4256792ecfa` (2026-11-12, after v1.3.2) | 39: 20 engineering, 7 productivity, 8 in-progress, 4 misc |
 | pstack | `github.com/cursor/plugins` at `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` (pstack 0.15.42) | 34 workflow skills, 23 playbooks, 24 principles, 2 subagents. The benny automation pack is left out. |
-| Emil Kowalski's skills | As installed in `~/.claude/skills` on 2026-10-21 | 43: 28 `emil-*` (aiforui) and 15 from animations.dev |
+| Emil Kowalski's skills | As installed in `~/.claude/skills` on 2026-10-21, plus `web-animation-design` found only in `~/.codex/skills` on 2026-11-17 | 44: 28 `emil-*` (aiforui), 15 from animations.dev, and the older `web-animation-design` |
 
-Matt and pstack were first judged at v1.3.1 (`4588b32`, plugin cache `mattpocock-skills/1.3.1`) and at `88d47514b82e7c44f00f2b2a72ff6dd12158038c` (pstack 0.15.29). Both moved to the versions above on 2026-11-17 in [What do Matt's and pstack's changes since the judged versions change in Friday?](https://github.com/somyanath/friday/issues/36), which ruled on every change in between ([Changes ruled when the versions moved](#changes-ruled-when-the-versions-moved)). The specs' `metadata.upstreams` lines still name the first versions until [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30) settles the provenance format.
+Matt and pstack were first judged at v1.3.1 (`4588b32`, plugin cache `mattpocock-skills/1.3.1`) and at `88d47514b82e7c44f00f2b2a72ff6dd12158038c` (pstack 0.15.29). Both moved to the versions above on 2026-11-17 in [What do Matt's and pstack's changes since the judged versions change in Friday?](https://github.com/somyanath/friday/issues/36), which ruled on every change in between ([Changes ruled when the versions moved](#changes-ruled-when-the-versions-moved)). The specs' provenance lines were rewritten to name paths at these versions in [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30), which settled the format ([provenance](friday-upstream-check.md#provenance)).
 
 Out of scope: Somya's `notemaker`, the Figma plugin, the synced claude.ai skills, Claude Code's bundled skills and cursor-team-kit. They stay on as Somya's personal kit and Friday never calls them; a trigger clash with one belongs to the **Proving skills work** fog.
 
@@ -27,9 +27,9 @@ Out of scope: Somya's `notemaker`, the Figma plugin, the synced claude.ai skills
 | pstack playbooks (23) | 1 kept, 21 merged, 1 cut |
 | pstack principles (24) | 18 kept in `pstack-principles`, 5 merged into the one skill that uses each, 1 cut |
 | pstack subagents (2) | 2 cut |
-| Emil (43) | 40 kept (32 called, 6 read, 2 run only by Somya), 3 cut |
+| Emil (44) | 40 kept (32 called, 6 read, 2 run only by Somya), 4 cut |
 
-Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copies, plus the design skill, the entry command, and the setup scripts in [`machine-setup.md`](machine-setup.md) and [`switch-on.md`](switch-on.md). The 14th, `friday-merge`, was the merge step from the fog until [#24](https://github.com/somyanath/friday/issues/24) gave it a spec. The 15th, `friday-switch-on`, is the switch-on playbook, given its spec in [#29](https://github.com/somyanath/friday/issues/29).
+Friday ends up with 16 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copies, plus the design skill, the entry command, and the setup scripts in [`machine-setup.md`](machine-setup.md) and [`switch-on.md`](switch-on.md). The 14th, `friday-merge`, was the merge step from the fog until [#24](https://github.com/somyanath/friday/issues/24) gave it a spec. The 15th, `friday-switch-on`, is the switch-on playbook, given its spec in [#29](https://github.com/somyanath/friday/issues/29). The 16th, `friday-upstream-check`, is the Upstream check, given its spec in [#30](https://github.com/somyanath/friday/issues/30).
 
 ## How to read the tables
 
@@ -43,13 +43,16 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - **off:** `"off"`.
   - No Emil skill is **auto**.
   - In Codex, which has only on and off, called means on, and read, Somya and off mean `enabled = false` in `[[skills.config]]`.
-  - `scripts/friday on` writes the Claude Code settings into each Friday project's block ([`switch-on.md`](switch-on.md)). The Codex entries are written once per machine by `scripts/friday setup` ([`machine-setup.md`](machine-setup.md)), because Codex reads `[[skills.config]]` only from user config. This column may become JSON when the scripts are built.
+  - `scripts/friday on` writes the Claude Code settings into each Friday project's block ([`switch-on.md`](switch-on.md)). The Codex entries are written once per machine by `scripts/friday setup` ([`machine-setup.md`](machine-setup.md)), because Codex reads `[[skills.config]]` only from user config.
+  - **Once the scripts are built,** each skill's Reached value lives only in the `emil` entry of `upstreams.json`, which both scripts read, and this column goes. The reasons stay here ([#30](https://github.com/somyanath/friday/issues/30)).
 
 ## Rules for every owned copy
 
 - **Names (ADR-0002):** `matt-` or `pstack-` when copied from one upstream, including several pieces from the same upstream merged into one; `friday-` when built from more than one upstream or written new. Emil's names never change.
-- **Provenance:** each copy records the upstream files and commit it came from.
-- **pstack copies** start from pstack's source in Claude Code names, without pstack's Claude Code adapter. They reword pstack's terms that clash with the glossary ("surface", "gate", "video", "swarm", "owner", "judge"). Any "don't stop" text names the gates, the Always-pause list and a Rule conflict as exceptions. A non-Claude seat becomes a Codex call (ADR-0001). The principles copy over unchanged.
+- **Provenance:** each copy names its upstream files as one plain string per upstream in its frontmatter, with paths from the upstream repo's root. Each upstream's reviewed-to commit is kept once, in `upstreams.json` ([provenance](friday-upstream-check.md#provenance)).
+- **Making a copy:** the `copy` script commits the upstream files unchanged first, and Friday's edits follow in their own commits ([making a copy](friday-upstream-check.md#making-a-copy)).
+- **Licence notices:** one `THIRD-PARTY-NOTICES.md` at the plugin's root holds Matt's and pstack's MIT notices and points to `friday-pr`'s `CREDITS.md` ([notices](friday-upstream-check.md#licence-notices)).
+- **pstack copies** start from pstack's source in Claude Code names, without pstack's Claude Code adapter. They reword pstack's terms that clash with the glossary ("surface", "gate", "video", "swarm", "owner", "judge"). Any "don't stop" text names the gates, the Always-pause list and a Rule conflict as exceptions. A non-Claude seat becomes a Codex call (ADR-0001). The principles copy over with only the three fixes in [`pstack-principles`](#owned-copies-with-edits).
 - **Scripts** in owned skills return JSON, give error messages that say what to do instead, and take `--dry-run` if they delete anything. `matt-wizard`'s scripts are the exception, since Somya runs them.
 - **Shape:**
   - A skill that runs a process keeps its main steps short and moves side branches into files it points to. Matt keeps skills short on purpose, because the model copies the length of the skill.
@@ -61,7 +64,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ## Rules for Emil's skills
 
-- **Used in place (ADR-0002).** They are never edited, copied or renamed, and this file describes them in its own words. When an Emil rule must not apply, Friday says so in its own skill.
+- **Used in place (ADR-0002).** They are never edited, copied into Friday or renamed, and this file describes them in its own words. When an Emil rule must not apply, Friday says so in its own skill. The one copy is a private snapshot in `~/.friday/` that only the Upstream check diffs against ([#30](https://github.com/somyanath/friday/issues/30)).
 - **Emil first in UI work (ADR-0008).**
   - Somya's decisions come first, then the project's rules, then Emil's skills. Every other skill and the Direction brief give way to Emil's on craft and taste.
   - When two of Emil's skills disagree, his specialist skill for that topic wins. The run's Decision trail records each such case: the two skills, the rule that won, why, and where.
@@ -223,7 +226,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `comment-sicko` | none | Cut | Goes with `no-comments`, which is the skill that starts it |
 | `poteto-agent` | none | Cut | Its first job is reading `poteto-mode`, which the entry command replaces; Friday writes its own agent definitions for Builders and Verifiers |
 
-## Emil Kowalski (43)
+## Emil Kowalski (44)
 
 | Piece | Cluster | Place | Ruling | Reached | Reason |
 |---|---|---|---|---|---|
@@ -270,6 +273,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `emil-design-system-docs` | Docs and skills | Deliver | Keep | called | Writes the Design language: tokens, components, which variant goes where. It has no motion rules, so the design skill adds them. |
 | `emil-writing-skills` | Docs and skills | none | Cut | off | `friday-writing-for-agents` is Friday's one standard for writing skills and agent docs. It still works outside Friday projects. |
 | `emil-borrow-a-brain` | Docs and skills | none | Cut | off | Builds a skill from someone else's published work and writes it into the folder it runs in. That isn't project work, and Friday projects are public. It still works outside Friday projects. |
+| `web-animation-design` | Motion | none | Cut | off | An older version of what `emil-animations` and `animate` cover, found only in `~/.codex/skills`, where Codex Builders could trigger it. `enabled = false` in Codex; Claude Code doesn't have it ([#30](https://github.com/somyanath/friday/issues/30)). |
 
 ---
 
@@ -547,8 +551,8 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 | `matt-wizard` | Its scripts are exempt from the JSON-output rule. |
 | `matt-setup-ts-deep-modules` | Run only by Somya. |
 | `matt-wait-what`, `matt-codebase-design`, `matt-improve-codebase-architecture`, `matt-grilling`, `matt-domain-modeling` | Unchanged apart from names. |
-| `pstack-how` | Merges `how`, `teach` and `investigation`. It explores with Claude Code's Explore subagents, then explains using `teach`'s rules: no quizzes, the smallest complete answer first, and diagrams built up one part at a time. "Why is it built this way?" reads git and GitHub history. When choosing between options, it ends with a trade-off table. Cursor's Task and model settings are dropped. |
-| `pstack-principles` | One skill holding the 18 kept principles, one file each, plus an index of triggers. |
+| `pstack-how` | Merges `how`, `teach` and `investigation`, plus `why`'s history rule ([spec](pstack-how.md)). The session reads small questions itself; for a subsystem, 2–4 Haiku Explore subagents report under fixed headings, and the session explains with `teach`'s rules. Every reply opens with the direct answer in a sentence or two, then the full write-up; "short" gives only the answer. History comes from the record, with guesses marked. A choice ends with a trade-off table. No generated pictures. |
+| `pstack-principles` | One skill holding the 18 kept principles, one file each. Its `SKILL.md` carries `poteto-mode`'s citing rule ("name each principle that shaped a decision and the specific choice it changed"; cite only principles whose file you read this session) and an index of when each applies, in `poteto-mode`'s five groups (Core, Architecture, Verification, Delegation, Meta). The text is pstack's except for three fixes ([#30](https://github.com/somyanath/friday/issues/30)): links between principles point to the sibling file (`laziness-protocol.md`), `benchmark-checklist` becomes "the benchmark checklist in `friday-debugging`", `show-me-your-work` becomes `pstack-decision-trail` and `typescript-best-practices` becomes `pstack-typescript-best-practices`; "surface" becomes "interface" in `boundary-discipline`, `minimize-reader-load` and `subtract-before-you-add`; and `sequence-verifiable-units`' "Stack commits and PRs in the order that proves the work" becomes "order a PR's commits so they prove the work, the failing test first, and land each PR on `main` by itself" (ADR-0012). |
 | `pstack-technical-writing` | Keeps all four Diátaxis kinds, one kind per document. The tutorial-first advice for shared packages isn't adopted, and the tabs rule is dropped. "Apply unslop" means `pstack-unslop`, which Friday can extend with new jargon. |
 | `pstack-unslop` | Claude may call it. It covers everything agents write except words users read in the product, which go through `emil-unslop-writing`. The two never run on the same text. |
 | `pstack-in-your-own-words` | The entry command decides when it runs. |
@@ -597,7 +601,7 @@ Friday ends up with 15 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
   - Codex's `[[skills.config]]` entries are written once per machine by `scripts/friday setup` ([`machine-setup.md`](machine-setup.md)).
   - In Friday's own repo, `docs/agents/` and the "Agent skills" block in `AGENTS.md` stay while Matt's installed skills read them, and go in the PR that turns Matt's plugin off there.
 - **Weekly sweep** (fog), from `worktree-cleanup`: list old worktrees, show any uncommitted work before deleting, and take `--dry-run`.
-- **Emil reinstall check:** its list holds every kept and cut Emil skill above, including the paths of the six read by path.
+- **The Upstream check's Emil section** ([`friday-upstream-check.md`](friday-upstream-check.md#emils-section)): its manifest holds every kept and cut Emil skill above, including the paths of the six read by path.
 
 ## Changes ruled when the versions moved
 

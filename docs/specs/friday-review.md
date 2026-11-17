@@ -33,14 +33,13 @@ name: friday-review
 description: Review one PR for its Verdict, or a merged Ticket graph for how its tickets fit. Run only by the Verdict command and the graph loop's final check.
 disable-model-invocation: true
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/code-review
-    - pstack 88d4751: interrogate, blast-radius, swarm, poteto-mode/playbooks/shipping, poteto-mode/playbooks/orchestrate
+  upstream-matt: "skills/engineering/code-review"
+  upstream-pstack: "pstack/skills/interrogate, pstack/skills/blast-radius, pstack/skills/swarm, pstack/skills/poteto-mode/playbooks/shipping.md, pstack/skills/poteto-mode/playbooks/orchestrate.md"
 ---
 ```
 
 - **Codex:** `agents/openai.yaml` sets `policy: allow_implicit_invocation: false`. No seat discovers the skill: each call's prompt names the file to read.
-- **Provenance** format and licence notices: [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30)
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 - **Skill folder:**
 
   ```
@@ -336,4 +335,3 @@ It posts no Verdict. Fixes that come out of it don't trigger another whole-graph
   - the managed deny rules on the plugin folder and on reading the key;
   - the `contested` label.
 - **[Which recurring jobs does Friday run, on which mechanism, and what does the weekly sweep do?](https://github.com/somyanath/friday/issues/35):** deleting old evidence folders in `~/.friday/verdicts/`, keeping the ledger.
-- **[How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30):** the `metadata.upstreams` format.

@@ -48,10 +48,10 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
    - Friday's marketplace, with the `friday` plugin on and Matt's plugin off ([#17](https://github.com/somyanath/friday/issues/17)). Codex is only called from Friday sessions, so this is safe at user scope;
    - `project_doc_fallback_filenames = ["CLAUDE.md"]`;
    - the ChatGPT app's import sync off (`external-agent-import-sync-enabled = false`);
-   - **`[[skills.config]]` for Emil's skills**, generated from the Reached column of the [skill rulings](skill-rulings.md#how-to-read-the-tables): called is on, and read, Somya and off are `enabled = false`. This is per machine, not per project, because Codex reads `[[skills.config]]` only from user config, profiles and `-c` flags ([#17](https://github.com/somyanath/friday/issues/17));
+   - **`[[skills.config]]` for Emil's skills**, generated from the Reached values (the [skill rulings](skill-rulings.md#how-to-read-the-tables)' column until `upstreams.json` is built, then its `emil` entry, [#30](https://github.com/somyanath/friday/issues/30)): called is on, and read, Somya and off are `enabled = false`. That includes `web-animation-design`, which is only in `~/.codex/skills`. This is per machine, not per project, because Codex reads `[[skills.config]]` only from user config, profiles and `-c` flags ([#17](https://github.com/somyanath/friday/issues/17));
    - the rules file `~/.codex/rules/friday.rules`, marking `git push`, `gh` and `curl` to GitHub as forbidden ([#19](https://github.com/somyanath/friday/issues/19)).
 5. **The import cleanup** in `~/.agents/skills`, with `--dry-run` first:
-   - It deletes only the copies the ChatGPT app's import made: an entry whose name matches one in `~/.claude/skills` and whose text matches it once the import's "CLAUDE.md"→"AGENTS.md" rewrite is undone.
+   - It deletes only the copies the ChatGPT app's import made: an entry whose name matches one in `~/.claude/skills` and whose text matches it once the import's "CLAUDE.md"→"AGENTS.md" rewrite is undone. It never deletes a symlink, so the links to Emil's Codex folders below survive.
    - It never touches Superset's managed skills (`superset` and `superset-*`), or anything else that doesn't match.
    - It removes any untracked `AGENTS.md` the import wrote into a repo that Somya didn't write, after listing it ([#17](https://github.com/somyanath/friday/issues/17)).
 6. **Codex's quarantine flag.** It clears `com.apple.quarantine` from the installed version's `…/Caskroom/codex/<version>/bin/codex-code-mode-host`, that one file only, and says so. Until then every Codex tool call times out ([openai/codex#38816](https://github.com/openai/codex/issues/38816)). Somya runs the script, so auto mode's refusal doesn't apply.
@@ -64,6 +64,8 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
    For scale, 11 test runs in [#14](https://github.com/somyanath/friday/issues/14) used under 1% of the weekly Codex limit.
 8. **Superset:** its Claude command becomes `claude --permission-mode auto` and its Codex preset is switched off ([#19](https://github.com/somyanath/friday/issues/19)). When Superset's per-host store can't be edited safely, this is `needs-you`, with the clicks (Settings → Agents).
 9. **Playwright's ffmpeg,** installed when missing (`npx playwright install ffmpeg`, 1.5 MiB into `~/Library/Caches/ms-playwright`), outside Codex's sandbox ([#22](https://github.com/somyanath/friday/issues/22)). It is the one thing setup installs.
+10. **Emil's snapshot,** `~/.friday/emil-snapshot/`: every file in Emil's two folders whose hash matches the manifest is copied in, so after a reinstall it still holds the old text for the Upstream check to diff against. It is never pushed and no skill reads it ([`friday-upstream-check.md`](friday-upstream-check.md#the-snapshot), ADR-0002).
+11. **Emil's skills in Codex,** only once a Codex version no longer reads `~/.codex/skills`: each one is linked as `~/.agents/skills/<name>` → `~/.codex/skills/<name>`, and `[[skills.config]]` is re-pointed if it names skills by path ([where Emil's skills reach Codex](friday-upstream-check.md#where-emils-skills-reach-codex)).
 
 ### What it only checks
 
@@ -78,10 +80,13 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
   - its expiry: `needs-you` within 30 days, `fail` once expired.
 - **Somya's own `gh` login** exists and is Somya, for `scripts/friday on`.
 - **The App:** the key's Keychain item exists (checked without reading the key), and the installation covers all repositories.
-- **Emil's skills:** present by name in both `~/.claude/skills` and `~/.codex/skills`. Codex 0.163 already calls `$CODEX_HOME/skills` deprecated, so a version that stops reading it is `fail`. The full comparison is the Emil reinstall check's job ([#30](https://github.com/somyanath/friday/issues/30)).
+- **Emil's skills,** compared file by file with the manifest's hashes in both `~/.claude/skills` and `~/.codex/skills` ([how a reinstall gets noticed](friday-upstream-check.md#how-a-reinstall-gets-noticed)):
+  - `fail` when a skill reached as called or read is missing, a path Friday reads is missing, or a flag changed so that Friday can't reach a skill the way the manifest says;
+  - `needs-you` for any changed file, a new skill folder, or another flag change: "Emil's skills changed: say 'check the upstreams' in Friday's repo."
+  - Codex 0.163 already calls `$CODEX_HOME/skills` deprecated. A version that stops reading it, with the links in step 11 missing, is `fail`.
 - **Managed settings and the hook script** match the checkout's copies. After a merged change to either, this is `needs-you`: rerun setup in a plain terminal.
 - **Each switched-on project** (every Project record outside `projects/archive/`), read-only:
-  - the settings block is present, with its keys;
+  - the settings block is present, with its keys, and its `skillOverrides` match the Reached values, or `needs-you` with `! scripts/friday on <path>`;
   - the Agent account has write, not admin;
   - `agent-gates` is present and active, or the project is on the private path;
   - the labels and the squash and branch settings;
@@ -91,7 +96,7 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
 ### What it never touches
 
 - Somya's own `gh` login and token.
-- Emil's skill files, in either folder. It only checks them (ADR-0002).
+- Emil's skill files, in either folder. It only checks them, and copies matching ones into its own snapshot folder (ADR-0002).
 - Superset's managed skills.
 - Keys it doesn't own: Figma, Warp, other plugins and marketplaces, and the MCP servers in Codex's config, or anything else in Claude Code's settings.
 - Any project's files. Projects are `scripts/friday on`'s job.
@@ -157,7 +162,7 @@ Seeing a version it hasn't checked, setup:
 - clears the new version's quarantine flag;
 - re-applies its Codex keys, in case the upgrade or the ChatGPT app changed them (import sync back on is the likeliest);
 - reruns the import cleanup;
-- confirms Emil's skills are still read from `~/.codex/skills`;
+- confirms Emil's skills are still read from `~/.codex/skills`, and links them from `~/.agents/skills` if not;
 - runs the smoke check;
 - reports what changed.
 
@@ -169,6 +174,7 @@ Nothing in projects, Claude Code or Superset needs touching: Superset only start
 - Permission deny rules don't apply to Somya's `!` commands, so denying `scripts/friday` stops agents only.
 - Codex clones a private Claude-format marketplace with the machine's git credentials ([#17](https://github.com/somyanath/friday/issues/17)). Fallback: symlink Friday's knowledge skills into `~/.agents/skills`.
 - Codex refreshes its copy of Friday's marketplace when `main` moves, so Sol reads the same skill text as Claude. Fallback: `setup` refreshes the copy.
+- Codex follows a symlinked skill folder in `~/.agents/skills`, and whether `[[skills.config]]` names a skill by name or by path ([#30](https://github.com/somyanath/friday/issues/30)).
 - Superset's per-host agent command is stored where a script can edit it safely.
 - An App installed on "All repositories" covers repos created after it.
 - gh keeps the Agent account's token apart from Somya's when signed in under `GH_CONFIG_DIR`.
@@ -189,5 +195,4 @@ Nothing in projects, Claude Code or Superset needs touching: Superset only start
 ## Handed on
 
 - **[Which recurring jobs does Friday run, on which mechanism, and what does the weekly sweep do?](https://github.com/somyanath/friday/issues/35):** when `scripts/friday setup --check` runs, and how old a health report may be before `/friday` treats it as missing. The token reminder can read the report's expiry check.
-- **[How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30):** the rulings' Reached column as data the scripts read; and where Emil's skills reach Codex if a Codex version stops reading `~/.codex/skills`.
 - **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):** a Fleet or Unattended run doesn't start while the health report has a `fail`.

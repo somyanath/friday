@@ -40,9 +40,8 @@ description: Look back at this session, every session since the last Retro, or t
 argument-hint: "[since last time | design]"
 disable-model-invocation: true
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/retro
-    - pstack 88d4751: reflect, correct, principle-encode-lessons-in-structure
+  upstream-matt: "skills/engineering/retro"
+  upstream-pstack: "pstack/skills/reflect, pstack/skills/correct, pstack/skills/principle-encode-lessons-in-structure"
 ---
 ```
 

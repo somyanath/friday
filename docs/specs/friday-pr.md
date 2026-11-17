@@ -25,19 +25,14 @@
 name: friday-pr
 description: Open a pull request, or write or edit its title and body.
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/pr
-    - pstack 88d4751: poteto-mode/playbooks/opening-a-pr
-  credits:
-    skill: show-me
-    author: Dex Horthy
-    organisation: Humanlayer
-    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+  upstream-matt: "skills/engineering/pr"
+  upstream-pstack: "pstack/skills/poteto-mode/playbooks/opening-a-pr.md"
+  credits: "show-me by Dex Horthy (Humanlayer), Apache 2.0, https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 ```
 
-- **Credits:** keeps Matt's `CREDITS.md`, since the visuals menu is copied from humanlayer's `show-me` (Apache 2.0).
-- **Provenance** format and licence notices: [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30)
+- **Credits:** keeps Matt's `CREDITS.md`, since the visuals menu is copied from humanlayer's `show-me` (Apache 2.0). Matt's nested `credits` map becomes one string, like every `metadata` key ([#30](https://github.com/somyanath/friday/issues/30)).
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 
 ## When it opens a PR
 

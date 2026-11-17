@@ -39,14 +39,13 @@ description: Break an agreed spec into a Ticket graph of GitHub sub-issues, each
 argument-hint: "<#spec issue>"
 disable-model-invocation: true
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/to-tickets
-    - pstack 88d4751: poteto-mode/playbooks/multi-phase-plan
+  upstream-matt: "skills/engineering/to-tickets"
+  upstream-pstack: "pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
 ---
 ```
 
 - **Codex:** `agents/openai.yaml` sets `policy: allow_implicit_invocation: false`, as Matt's `to-tickets` does.
-- **Provenance** format and licence notices: [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30)
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 - **Skill folder:**
 
   ```

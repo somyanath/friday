@@ -32,7 +32,7 @@
 
 ## `scripts/friday on <folder>`
 
-Safe to rerun: on a project that is already on, it applies only what's missing and reports the rest as `ok`.
+Safe to rerun: on a project that is already on, it applies only what's missing and reports the rest as `ok`. The one exception is `skillOverrides`, which every run rewrites from the Reached values, so a changed Emil Ruling reaches the project ([#30](https://github.com/somyanath/friday/issues/30)).
 
 ### Preflight
 
@@ -80,7 +80,7 @@ It stops, with a message saying what to do, when any of these fail:
    ```
 
    - **Matt's plugin goes off once the `matt-` copies are built,** so no skill exists twice. Until then the script leaves it on, and the health report says so. Matt's plugin stays on everywhere that isn't a Friday project.
-   - **`skillOverrides`** comes from the Reached column of the [skill rulings](skill-rulings.md#how-to-read-the-tables): called is `name-only`, Somya is `user-invocable-only`, off is `off`.
+   - **`skillOverrides`** comes from the Reached values: the [skill rulings](skill-rulings.md#how-to-read-the-tables)' column until `upstreams.json` is built, then its `emil` entry ([`friday-upstream-check.md`](friday-upstream-check.md#the-record-upstreamsjson)). Called is `name-only`, Somya is `user-invocable-only`, off is `off`. Friday's own key, so rewriting it never touches Somya's.
    - **The `GIT_CONFIG_*` variables send agents' `git push` through the Agent account.** This machine's own credential helper is `osxkeychain` (in `/usr/local/etc/gitconfig`), which hands git Somya's saved login whatever `GH_CONFIG_DIR` says. The empty value resets the helper list, `gh auth git-credential` then follows `GH_CONFIG_DIR`, and the two `pushInsteadOf` lines send SSH remotes over HTTPS for pushes, so Somya's SSH key isn't used either. They live in the block, so they reach agent sessions only, and Somya's own terminal is untouched.
    - The deny rules are a second net for the simple forms; the merge hook does the real checking ([#19](https://github.com/somyanath/friday/issues/19)).
 2. **Local exclusions:** `.git/info/exclude` gains Superset's local config and `.claude/worktrees/`, so nothing of Friday is committed by accident.

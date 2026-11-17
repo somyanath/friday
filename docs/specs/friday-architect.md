@@ -40,14 +40,13 @@ description: Design a new module shape or interface four ways in parallel, score
 argument-hint: "[#issue]"
 disable-model-invocation: true
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/codebase-design (DESIGN-IT-TWICE.md)
-    - pstack 88d4751: architect, arena
+  upstream-matt: "skills/engineering/codebase-design/DESIGN-IT-TWICE.md"
+  upstream-pstack: "pstack/skills/architect, pstack/skills/arena"
 ---
 ```
 
 - **Codex:** `agents/openai.yaml` sets `policy: allow_implicit_invocation: false`. Sol's seats and the Cross-judge get the file to read named in their prompt.
-- **Provenance** format and licence notices: [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30)
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 - **Skill folder:**
 
   ```

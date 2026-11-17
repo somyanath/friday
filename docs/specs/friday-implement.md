@@ -34,14 +34,13 @@ description: Build one ticket or a ticket graph to Ready PRs, drive an open PR t
 argument-hint: "[#issue | PR link]"
 disable-model-invocation: true
 metadata:
-  upstreams:
-    - mattpocock-skills v1.3.1: engineering/implement, engineering/implement-spec
-    - pstack 88d4751: poteto-mode/playbooks/feature, babysit, autopilot-full, autopilot-stack, refactoring
+  upstream-matt: "skills/engineering/implement, skills/engineering/implement-spec"
+  upstream-pstack: "pstack/skills/poteto-mode/playbooks/feature.md, pstack/skills/poteto-mode/playbooks/babysit.md, pstack/skills/poteto-mode/playbooks/autopilot-full.md, pstack/skills/poteto-mode/playbooks/autopilot-stack.md, pstack/skills/poteto-mode/playbooks/refactoring.md"
 ---
 ```
 
 - **Codex:** `agents/openai.yaml` sets `policy: allow_implicit_invocation: false`, as Matt's `implement` does.
-- **Provenance:** the `metadata.upstreams` format and where licence notices live belong to [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30).
+- **Provenance** and licence notices: plain-string `metadata` keys naming paths at the judged versions, and one `THIRD-PARTY-NOTICES.md` at the plugin root ([`friday-upstream-check.md`](friday-upstream-check.md#provenance), [#30](https://github.com/somyanath/friday/issues/30)).
 - **Skill folder:** the main steps stay short and the side branches live in files they point to ([rules for owned copies](skill-rulings.md#rules-for-every-owned-copy)).
 
   ```
@@ -239,4 +238,3 @@ A missing feature or a real bug found on the way is split out as its own ticket.
   - each project's squash message set to "PR title and description";
   - a `stuck` label;
   - gh 2.99 or later on every machine, for `--attach`.
-- **[How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30):** the `metadata.upstreams` format, and where licence notices live.
