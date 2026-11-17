@@ -1,0 +1,33 @@
+docs/specs/machine-setup.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 44,101-108,119,171
+docs/specs/friday-review.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 20,85-86,121
+docs/specs/entry-command.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 67
+docs/specs/friday-architect.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 99
+docs/specs/friday-tdd.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 17,59
+docs/specs/skill-rulings.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 9,13-14,17-18,25-26,77,119,123,159-160,566,577,601-644
+docs/specs/friday-retro.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 220
+docs/specs/friday-research.md
+  s_f38825b7d8400e::t_8d0f00a4cbe7ff 80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4560da684496774195650b2ec85a956a6349c880",
+  "prompts": {},
+  "sessions": {
+    "s_f38825b7d8400e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6df3c4e5-25bc-4b84-8b26-985a73dd2965",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
