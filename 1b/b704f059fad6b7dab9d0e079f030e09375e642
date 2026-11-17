@@ -1,0 +1,60 @@
+docs/specs/skill-rulings.md
+  s_8019135ed1b40b::t_0e48ce57ede93a 15
+  s_8019135ed1b40b::t_cee8ef3ad95ad7 9,17,30,32,46-47,52-55,67,229,276,554-555,604
+docs/specs/friday-upstream-check.md
+  s_8019135ed1b40b::t_5bd8bbb71b4914 1-165,167-169,171,173-264
+  s_8019135ed1b40b::t_a4cc5db9acc3b7 166,170,172
+docs/specs/friday-merge.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 32
+docs/specs/switch-on.md
+  s_8019135ed1b40b::t_d87b0dbed220c7 35,83
+docs/specs/machine-setup.md
+  s_8019135ed1b40b::t_d87b0dbed220c7 51,54,67-68,83-86,89,99,165,177
+docs/specs/friday-architect.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 43-44
+  s_8019135ed1b40b::t_3824ed58057657 49
+docs/specs/pstack-how.md
+  s_8019135ed1b40b::t_1fa0269964eb2f 1-107
+docs/specs/friday-implement.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 37-38
+  s_8019135ed1b40b::t_3824ed58057657 43
+docs/specs/friday-retro.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 43-44
+docs/specs/friday-to-tickets.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 42-43
+  s_8019135ed1b40b::t_3824ed58057657 48
+docs/specs/friday-research.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 35-36
+  s_8019135ed1b40b::t_3824ed58057657 42
+docs/adr/0002-own-mit-upstreams-use-emils-skills-in-place.md
+  s_8019135ed1b40b::t_343ec81d282ede 7,11,14-15
+docs/specs/entry-command.md
+  s_8019135ed1b40b::t_d87b0dbed220c7 32,96,137
+docs/specs/friday-review.md
+  s_8019135ed1b40b::t_3824ed58057657 42
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 36-37
+docs/specs/friday-tdd.md
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 28-29
+  s_8019135ed1b40b::t_3824ed58057657 35
+GLOSSARY.md
+  s_8019135ed1b40b::t_343ec81d282ede 260
+docs/specs/friday-pr.md
+  s_8019135ed1b40b::t_3824ed58057657 34-35
+  s_8019135ed1b40b::t_e56cd3f05ad1b8 28-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1bb704f059fad6b7dab9d0e079f030e09375e642",
+  "prompts": {},
+  "sessions": {
+    "s_8019135ed1b40b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "865c77e4-bded-4dc6-8f94-e4a86c7b6814",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
