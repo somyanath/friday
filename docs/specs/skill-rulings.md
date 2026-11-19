@@ -321,13 +321,13 @@ Friday ends up with 16 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-review`
 
-- **Spec:** [`friday-review.md`](friday-review.md), with the Verdict command, its two modes and the second seat ([#24](https://github.com/somyanath/friday/issues/24), ADR-0013).
-- **Built from:** Matt `code-review`; pstack `interrogate`, `blast-radius`; uses Emil's `emil-ui-review` and `review-animations` on UI PRs, both read by path, since Sol reads them through Codex.
+- **Spec:** [`friday-review.md`](friday-review.md), with the Verdict command, its two modes and the second seat ([#24](https://github.com/somyanath/friday/issues/24), ADR-0013), and the proof each blocking finding needs ([#37](https://github.com/somyanath/friday/issues/37)).
+- **Built from:** Matt `code-review`; pstack `interrogate`, `blast-radius`, and the `autopilot-full` playbook's blocking rule; uses Emil's `emil-ui-review` and `review-animations` on UI PRs, both read by path, since Sol reads them through Codex.
 - **Place:** Non-UI work, Deliver, Refinement.
 - **Must do:**
   - **Role:** the review half of a Verifier's check; the Live check is the other half (ADR-0004).
   - **Two axes:** Matt's repo standards and spec match, in separate subagents, plus his fail-early check. Fowler's code smells are the baseline, it owns refactoring, and repo standards override.
-  - **Who reviews:** one reviewer from the other family by default (Sol through Codex), with a second seat only on contested work. It uses pstack's lead-judgment buckets, and an empty review is valid.
+  - **Who reviews:** one reviewer from the other family by default (Sol through Codex), with a second seat only on contested work. A finding blocks only when the script's rerun shows it, at the head and not at the base (pstack's `interrogate` and `autopilot-full` at `bf0c7cd`, [#37](https://github.com/somyanath/friday/issues/37)). Everything else real is a follow-up, and an empty review is valid.
     - **Contested work,** settled in [#24](https://github.com/somyanath/friday/issues/24): `friday-architect`'s cross-judge recommended a different design than the one picked. The second seat is Opus, on the standards and spec axes.
   - **Merge Danger check (from blast-radius):** name the one fact the change is safe because of, and prove it by running code. Never trust the author's own call on whether the change is reversible.
   - **When it runs:**
@@ -631,7 +631,7 @@ Decided (2026-11-17) in [What do Matt's and pstack's changes since the judged ve
 
 | Change | Ruling | Where it lands |
 |---|---|---|
-| `interrogate` keeps only findings a run proves, and `autopilot-full` blocks a PR only for a problem shown at its head, not one its base already has ([#986](https://github.com/cursor/plugins/pull/986)) | New ticket | [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37) |
+| `interrogate` keeps only findings a run proves, and `autopilot-full` blocks a PR only for a problem shown at its head, not one its base already has ([#986](https://github.com/cursor/plugins/pull/986)) | Adapt, ruled in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37) | [`friday-review`](friday-review.md#sorting-the-findings) and ADR-0013. Concerns no run could show stay as follow-ups, and the base is always the merge-base with `main` |
 | `how` becomes one subagent that explores and explains, and its explorer and explainer prompts are deleted ([#1236](https://github.com/cursor/plugins/pull/1236)) | Skip | `pstack-how` is Friday's own merge, designed in [How are owned copies made and kept current?](https://github.com/somyanath/friday/issues/30). The headings it took from those prompts become Friday's own text. |
 | `why` shrinks to one short file without its confidence tiers ([#1236](https://github.com/cursor/plugins/pull/1236)) | Skip | A cut piece. `friday-research` keeps the tiers, and its new history rule goes to the same ticket. |
 | `poteto-mode`'s first-message rule: restate the goal, the problem and the smallest expected change; don't wait; stop if the evidence rules out the change; restate the goal in briefs, PRs and final reports ([#986](https://github.com/cursor/plugins/pull/986)) | Adapt | Only the stop rule, in the [entry command](entry-command.md#the-route-line-and-the-restate). The restate, the Builder prompt, the ticket, `friday-pr`'s `## Why` and the Pickup note already cover the rest. Friday waits for Somya's yes, and a guessed change before tracing would anchor a bug fix. |

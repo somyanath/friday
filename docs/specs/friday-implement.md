@@ -138,14 +138,14 @@ Runs a whole Ticket graph: the sub-issues of a spec issue, written by `friday-to
      - code duplicated or clashing across tickets;
      - two tickets solving one problem two ways;
      - whether the spec as a whole is met, including requirements no ticket covered.
-   - **Defects** become bug tickets in the same graph, which `/friday` routes to `friday-debugging`. **Cleanup findings** are listed for Somya to choose from.
+   - **Defects** need a run, like a Verdict's Blocking findings, and become bug tickets in the same graph, which `/friday` routes to `friday-debugging`. **Follow-ups**, the review's own and every ticket's from its Verdict, are listed for Somya to choose from.
    - It runs once per graph. Fixes that come out of it don't trigger another whole-graph review.
 10. **End** when no open ticket is left, or nothing can move without Somya. The reply catches Somya up with `pstack-ketchup`:
     - each ticket's state and PR;
     - what merged;
     - stuck tickets and why;
     - Surface tickets to start with `/friday`;
-    - the final check's results, and the cleanup findings to choose from.
+    - the final check's results, and the follow-ups to choose from.
 
 **In an Unattended run,** `friday-unattended-run` calls this loop and adds what only it needs: the run's Finish condition, its Decision trail, and not waiting on Somya except at the gates, the Always-pause list and a Rule conflict.
 
@@ -182,8 +182,10 @@ pstack's `background` and `threads-only` modes are dropped.
      - A failure in code the PR didn't touch means the base is stale: check with `git merge-base --is-ancestor`, and rebase instead of retrying.
 3. **Wait** on a background `gh pr checks <pr> --watch`, which wakes the session when CI finishes. No polling loop, and no second sleep.
 4. **Ask for a Verdict** once all that's left is what the Builder can't clear itself: the `verdict` check, and Somya's code-owner review. The Verdict command does this ([`friday-review`](friday-review.md#the-verdict-command)), for every PR, UI work included. After a rebase it carries the Verdict when the patch is unchanged. What comes back:
-   - **Pass,** or a carried Pass: go to step 5.
-   - **Fail:** its findings go back to step 2 as review findings, and count toward the stop rule. A finding the Builder thinks is false gets an answer with the proof. Then, once per patch, `verdict <pr> --rebuttal <file>` has the seat that raised it judge it again. If the seat holds it, that's a fix round.
+   - **Pass,** or a carried Pass: go to step 5. Its follow-ups go in the task's last reply ([entry command](entry-command.md#reply-rules)).
+   - **Fail:** its Blocking findings go back to step 2 as review findings, and count toward the stop rule.
+     - In that fix round the Builder may also fix the Verdict's standards follow-ups on lines the PR itself wrote. It never fixes a problem the base already had, and never pushes after a Pass just for a follow-up, because a new patch gets a fresh Verdict.
+     - A Blocking finding the Builder thinks no user would hit, or whose expected output the intent doesn't require, gets an answer with the call chain or the ticket's words. Then, once per patch, `verdict <pr> --rebuttal <file>` has the seat that raised it judge it again. The run itself can't be disputed. If the seat holds the finding, that's a fix round.
    - **Refused** (an input is missing): supply what the error names and ask again. Not a fix round.
    - **Inconclusive: blocked:** one fresh run. A second Blocked stops the ticket (the [stop rule](#one-ticket-branch-skillmd)). Not a fix round.
    - **Inconclusive: needs Somya:** stop and ask Somya. In a graph, the ticket goes `stuck`. Not a fix round.

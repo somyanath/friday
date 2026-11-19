@@ -1,6 +1,6 @@
 # Verification skill
 
-**Status:** decided (2026-10-28) in [What does a project's Verification skill hold, and how does each Live check get its data and login?](https://github.com/somyanath/friday/issues/22). Nothing here is built yet.
+**Status:** decided (2026-10-28) in [What does a project's Verification skill hold, and how does each Live check get its data and login?](https://github.com/somyanath/friday/issues/22). Changed (2026-11-19) in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37): `launch` can start a second copy of the app with no browser, and `SKILL.md` lists the app's outside sites. Nothing here is built yet.
 
 **What it is:**
 
@@ -67,7 +67,7 @@ Each command returns JSON, and its error messages say what to do instead.
 
 | Command | What it does |
 |---|---|
-| `launch [--dev \| --prod]` | Starts the app, then a headless Chrome with a fresh profile in the temp folder and a debugging port. Both use the workspace's ports. Writes a state file and prints the URLs as JSON. The state file holds pids, ports, commit, build mode, and whether the tree is clean or dirty. |
+| `launch [--dev \| --prod] [--no-browser] [--second]` | Starts the app, then a headless Chrome with a fresh profile in the temp folder and a debugging port. Both use the workspace's ports. Writes a state file and prints the URLs as JSON. The state file holds pids, ports, commit, build mode, and whether the tree is clean or dirty. `--no-browser` starts only the app. `--second` uses the second set of ports, for a second copy of the app running beside the first, such as one on another commit. |
 | `doctor` | Read-only. Checks the state: the processes are up, the ports are ours, the commit and build mode match, the app is ready (not merely answering), and the test login works. Run it first, and again after anything surprising. |
 | `check <scenario>` | Runs a scenario and writes its evidence. A scenario is a test file (from the map or a ticket), a sub-feature ID, the `@smoke` set, or the whole map. |
 | `cleanup` | Stops only the pids `launch` started, never by process name, and removes scratch state. The evidence stays. |
@@ -76,13 +76,14 @@ Each command returns JSON, and its error messages say what to do instead.
   - `--dev` (the dev server) for Builders' self-checks and Critic rounds;
   - `--prod` (the production build) for the Verifier's Live check behind a Verdict, for Ship gate evidence, and for a Builder's last Live check before its PR opens ([`friday-implement`](friday-implement.md#one-ticket-branch-skillmd)).
 - **Ports:** the skill uses the workspace's block of 10 ports, which Superset's setup script assigns (ADR-0003).
-  - `SKILL.md` names which ports of the block it uses, such as app, API and Chrome.
+  - `SKILL.md` names which ports of the block it uses, such as app, API and Chrome, plus a second set for `--second`.
   - `launch` refuses ports outside the block.
   - The block's first port comes from an environment variable with a default, so the skill names nothing of Friday and works for anyone.
+- **Outside sites:** `SKILL.md` lists every outside host the app calls, test-mode sign-in providers included, so the app can run where only listed sites are reachable. A PR that adds an outside service adds its host here.
 - **Ready:** `launch` waits until the app is usable from empty data, including migrations and the seed (Q8), not just until a process answers. Each page has a ready marker the checks wait for.
 - **A dirty tree** is recorded in the state file and in `result.json`. A check on a dirty tree can't back a Verdict.
 - **Under Codex,** which can't launch Chrome:
-  - **for a Verdict,** the Verdict command runs `launch`, `doctor` and `check` itself, outside Codex, and Sol only judges the evidence, with network off ([`friday-review`](friday-review.md), ADR-0013);
+  - **for a Verdict,** the Verdict command runs `launch`, `doctor` and `check` itself, outside Codex. For Sol to try to break the change, it also runs `launch --prod --no-browser --second` from a clean checkout inside Codex's sandbox, reaching only the outside sites `SKILL.md` lists, and starts Sol's Chrome itself ([`friday-review`](friday-review.md#where-sols-runs-happen), ADR-0013);
   - **when Sol investigates,** a Claude session runs `launch`, and Sol runs `doctor` and `check` inside Codex's sandbox, with network on, attached to that Chrome.
 
   Tested inside the sandbox: both sizes passed in 2.3 s.
@@ -166,7 +167,7 @@ The Feature map is the maintained list of the app's user-facing features. pstack
 - **The seed script creates the test login.**
   - Its password is generated at launch and written to a git-ignored local env file.
   - No test password is ever in the repo.
-- **Outside sign-in providers** (and other outside services) run in test mode or as a local emulator. Superset's setup script copies their keys from the main checkout's env file.
+- **Outside sign-in providers** (and other outside services) run in test mode or as a local emulator. Superset's setup script copies their keys from the main checkout's env file. Their hosts are on `SKILL.md`'s list of outside sites.
 - **The code has no "skip login" switch.**
 
 ## Tickets and feature PRs

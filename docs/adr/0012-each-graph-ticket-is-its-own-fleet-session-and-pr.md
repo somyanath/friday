@@ -13,6 +13,6 @@ When Friday works a Ticket graph, each ready ticket runs in its own Fleet sessio
   - every ticket's Finish condition and Live check, and the full Feature map;
   - one Sol review of the graph's merged commits, judging only how the tickets fit together.
 
-  Defects become bug tickets, and cleanup findings go to Somya.
+  Defects become bug tickets, and follow-ups go to Somya.
 - At most 3 tickets run at once, the cap for Fleets other than Define.
 - `friday-to-tickets` adds a blocking link between two tickets that touch the same shared file.

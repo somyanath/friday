@@ -167,9 +167,14 @@ Carried from `poteto-mode` (see the [skill rulings](skill-rulings.md#what-other-
 - "no" is an acceptable answer;
 - the gates and the Always-pause list stop a run.
 
-Friday adds one, from [How does Friday improve itself?](https://github.com/somyanath/friday/issues/32):
+Friday adds two:
 
-- **A task's last reply checks for Retro triggers:** Somya corrected the agent, a check or Verdict failed after the work was called done, a Ship gate "not yet", or a stop after two fix rounds that didn't land. If one fired, it logs a Sighting for each, says so in one line, and offers a Session Retro in one line with the reason ([`friday-retro`](friday-retro.md#the-offer)).
+- **A task's last reply lists its Verdicts' follow-ups** ([`friday-review`](friday-review.md#sorting-the-findings)), from [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37):
+  - each with its `file:line`, what it cites, and `unproven` or "already on `main`" where that applies;
+  - Somya picks which become issues, filed through `/friday` as usual, and nothing is filed without that yes;
+  - a picked follow-up's issue starts with its evidence: the command and its output, or, for an unproven one, what running it would take and the call chain;
+  - in a Ticket graph they come once, in the final check's list ([`friday-implement`](friday-implement.md#graph-loop-graphmd)).
+- **A task's last reply checks for Retro triggers,** from [How does Friday improve itself?](https://github.com/somyanath/friday/issues/32): Somya corrected the agent, a check or Verdict failed after the work was called done, a Ship gate "not yet", or a stop after two fix rounds that didn't land. If one fired, it logs a Sighting for each, says so in one line, and offers a Session Retro in one line with the reason ([`friday-retro`](friday-retro.md#the-offer)).
 
 ## Fleet sessions
 

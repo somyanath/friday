@@ -219,12 +219,20 @@ One run of the real app through the Verification skill: a scenario, the evidence
 _Avoid_: live lane, smoke test
 
 **Verdict**:
-A Verifier's Pass, Fail or Inconclusive on one exact commit. A new commit voids it unless the patch is unchanged, in which case the Verdict carries to the new commit. Inconclusive means the Verifier was blocked or couldn't decide, and is never a pass. A patch gets one Verdict: a Fail is never rerun in the hope of a Pass.
+A Verifier's Pass, Fail or Inconclusive on one exact commit. A Fail needs a failed check or a Blocking finding. A new commit voids it unless the patch is unchanged, in which case the Verdict carries to the new commit. Inconclusive means the Verifier was blocked or couldn't decide, and is never a pass. A patch gets one Verdict: a Fail is never rerun in the hope of a Pass.
 _Avoid_: approval, review, sign-off
 
 **Verdict ledger**:
 Friday's private list of every Verdict given in a project: the PR and commit, the outcome, and the earlier commit a carried Verdict came from.
 _Avoid_: verification log, audit log
+
+**Blocking finding**:
+A problem in a Verdict's review that fails the PR: a failure a run shows at the PR's head, which the base doesn't have and a user would hit, or a doc line the PR made wrong.
+_Avoid_: Act-on finding, proven finding
+
+**Follow-up**:
+A real problem a Verdict reports without failing the PR: one the base already had, a standards point, or a concern no run could show. It becomes work only when Somya picks it.
+_Avoid_: Consider, Noted, cleanup, tech debt
 
 **Contested work**:
 Work that creates or changes an interface whose Architecture note Somya picked against its Cross-judge, which recommended a different draft. Its Verdicts get a second reviewer.

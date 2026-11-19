@@ -1,6 +1,6 @@
 # Machine setup
 
-**Status:** decided (2026-11-17) in [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29). Nothing here is built yet. The per-project half is in [`switch-on.md`](switch-on.md).
+**Status:** decided (2026-11-17) in [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29). Changed (2026-11-19) in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37): the read list for Sol's Verdict calls, and the smoke check's wall tests. Nothing here is built yet. The per-project half is in [`switch-on.md`](switch-on.md).
 
 **What it is:** everything a Mac needs before any project can be switched on, kept in two pieces:
 
@@ -49,7 +49,8 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
    - `project_doc_fallback_filenames = ["CLAUDE.md"]`;
    - the ChatGPT app's import sync off (`external-agent-import-sync-enabled = false`);
    - **`[[skills.config]]` for Emil's skills**, generated from the Reached values (the [skill rulings](skill-rulings.md#how-to-read-the-tables)' column until `upstreams.json` is built, then its `emil` entry, [#30](https://github.com/somyanath/friday/issues/30)): called is on, and read, Somya and off are `enabled = false`. That includes `web-animation-design`, which is only in `~/.codex/skills`. This is per machine, not per project, because Codex reads `[[skills.config]]` only from user config, profiles and `-c` flags ([#17](https://github.com/somyanath/friday/issues/17));
-   - the rules file `~/.codex/rules/friday.rules`, marking `git push`, `gh` and `curl` to GitHub as forbidden ([#19](https://github.com/somyanath/friday/issues/19)).
+   - the rules file `~/.codex/rules/friday.rules`, marking `git push`, `gh` and `curl` to GitHub as forbidden ([#19](https://github.com/somyanath/friday/issues/19));
+   - **outside `config.toml`,** `~/.friday/verdict-reads.json`: the folders inside the home folder that Sol's Verdict calls may read, which are this Mac's tool folders, such as `~/.nvm` where Node lives, and `~/.gitconfig`. The Verdict command passes them in its permission profile, because its calls ignore `config.toml` ([`friday-review`](friday-review.md#where-sols-runs-happen), [#37](https://github.com/somyanath/friday/issues/37)). Setup writes what it finds, and Somya can add a folder a project's tools need.
 5. **The import cleanup** in `~/.agents/skills`, with `--dry-run` first:
    - It deletes only the copies the ChatGPT app's import made: an entry whose name matches one in `~/.claude/skills` and whose text matches it once the import's "CLAUDE.md"→"AGENTS.md" rewrite is undone. It never deletes a symlink, so the links to Emil's Codex folders below survive.
    - It never touches Superset's managed skills (`superset` and `superset-*`), or anything else that doesn't match.
@@ -59,7 +60,15 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
    - the model names Friday uses still answer;
    - the rules file still forbids `git push`;
    - `.git` is still read-only under `--sandbox workspace-write`;
-   - a call with network off has no network.
+   - a call with network off has no network;
+   - **Sol's walls for a Verdict** still hold, using the Verdict command's own flags and profiles ([`friday-review`](friday-review.md#where-sols-runs-happen)):
+     - the home folder can't be read, while the folders in `verdict-reads.json` can, and `node` and `git` still run;
+     - no MCP tool or connector is loaded;
+     - no environment variable reaches a command except `HOME` and `PATH`;
+     - through the network proxy, a listed site answers and an unlisted one doesn't;
+     - a server started under the app's profile can't read the home folder.
+
+     A failed wall check is `needs-you`. Until it passes, Verdicts run with no network at all, and say so.
 
    For scale, 11 test runs in [#14](https://github.com/somyanath/friday/issues/14) used under 1% of the weekly Codex limit.
 8. **Superset:** its Claude command becomes `claude --permission-mode auto` and its Codex preset is switched off ([#19](https://github.com/somyanath/friday/issues/19)). When Superset's per-host store can't be edited safely, this is `needs-you`, with the clicks (Settings → Agents).
