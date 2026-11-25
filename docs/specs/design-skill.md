@@ -1,6 +1,6 @@
 # Design skill
 
-**Status:** decided (2026-10-26) in [What does Friday's design skill do in each phase and at each gate?](https://github.com/somyanath/friday/issues/15). Nothing here is built yet.
+**Status:** decided (2026-10-26) in [What does Friday's design skill do in each phase and at each gate?](https://github.com/somyanath/friday/issues/15). Changed (2026-11-25) in [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26): every Opus step runs at `xhigh`, and Define's sessions start and get watched through `friday-implement`'s `dispatch` and `watch`. Nothing here is built yet.
 
 The Playbook every UI Route goes into (ADR-0009). A Surface runs the full process: Discover, Define, Deliver, with the Variant gate and the Ship gate. A Refinement runs the Refinement path. It follows Anshu Chimala's seven techniques ("How to turn your AI into a world-class designer") and keeps his order: four seeded designs are built and improved before Somya looks at anything, and Somya's eye comes in to pick and to cut (ADR-0010).
 
@@ -115,7 +115,7 @@ Discover ends with four Directions and no gate: every Direction goes on to Defin
    - **No repeats:** seeds are drawn in order, and an option already taken moves to the next free one down the menu. A menu with fewer options than seeds (such as three messages) repeats only once it runs out.
    - Assigns two seeds to each model family at random and shuffles the letters. The mapping goes in the private sidecar (ADR-0005).
    - Saves strings, picks and the arithmetic, so any pick can be re-checked.
-4. **Four Directions** (four separate Opus helpers at `high`, one per seed). Each writes its Direction from its picks:
+4. **Four Directions** (four separate Opus helpers at `xhigh`, one per seed). Each writes its Direction from its picks:
    - the idea, the look, the signature moment, how it says each message, and the ending;
    - for a pitch page, the headline and one line per message, in the drawn voice. Each message keeps its meaning and gets its own words. Facts stay exact (numbers, names, commands, contact details), and words Somya gave stay word for word;
    - no slot swaps: the writer makes the drawn pairing work.
@@ -176,12 +176,16 @@ Every page still carries every message and every fixed constraint. The content s
 
 A Fleet of four Variant sessions in Superset, orchestrated by the Opus session (ADR-0003). Each Direction becomes one Variant: two built by Sonnet 5.5 (`high`) in Claude Code, two by GPT-6.1 Sol (`high`) through `codex exec -s workspace-write` inside a Sonnet host session. All four run at once, with two waves as the fallback if Pro can't hold it. Branches are `variant/<surface>/<letter>`, never pushed; ports 4110 to 4140.
 
+- **Starting and watching:** `friday-implement`'s `dispatch` starts the four sessions, Host sessions at `medium`. Its `watch` wakes the Opus session when a Variant writes its Handoff, or when a session ends, hangs or waits for an answer ([`fleet-dispatch.md`](fleet-dispatch.md)).
+- **Sol keeps one Codex session per Variant.** Each later step continues it with `codex exec resume <id>`, the sandbox set through `-c`.
+- **Define ends with a usage-log line.**
+
 **The Builder prompt** (written by Opus) is minimal: the restated Surface, the Direction, its research rules, the project's rules and the Handoff checklist. No style guidance beyond these, since a rich brief drowns out the seed. On a pitch page the Builder writes the rest of the copy in the drawn voice.
 
 Each Variant, in order:
 
 1. **Build,** with Emil's building skills and `emil-unslop-design` from the start.
-2. **Critic rounds.** The Critic is from the other family: Sol for Sonnet's Variants, Opus 5.5 (`medium`) for Sol's. A fresh context each round, seeing:
+2. **Critic rounds.** The Critic is from the other family: Sol for Sonnet's Variants, Opus 5.5 (`xhigh`) for Sol's. A fresh context each round, seeing:
    - screenshots at 1440×900 and 390×844, first screen and full page;
    - the restated Surface, the Direction and its research rules;
    - no code and no earlier critiques.
@@ -196,7 +200,7 @@ Each Variant, in order:
 
    The Builder stops at 9 or above, a number kept out of the Critic's prompt. At most 3 rounds. Motion isn't judged from stills; Somya judges it at the gates and in Deliver.
 3. **Image step.** The Builder decides where images add personality, writes the prompts and makes them with Codex `$imagegen`. Up to 3, or none with a reason in the write-up.
-4. **Final check:** GPT-6 Astra for Sonnet's Variants, Opus for Sol's. A fail gets one more fix round; after that the Variant goes to the gate flagged, with the open points.
+4. **Final check:** GPT-6 Astra for Sonnet's Variants, Opus (`xhigh`) for Sol's. A fail gets one more fix round; after that the Variant goes to the gate flagged, with the open points.
 5. **Self-check and Live check.** `emil-ui-review` on its own work, then one Live check: the route loads, no console errors, the main interaction works, screenshots at the fixed sizes. Sol Variants' host sessions run it, since Codex can't launch a browser. A failed Live check is fixed or the Variant is dropped with a reason.
 6. **Handoff** (ADR-0005): letter, branch, frozen commit, worktree, Superset workspace, port, run command, URLs, the Direction, a write-up of at most 150 words, screenshots, the images, check results. The write-up names the Variant's **video moment**, or says "none" and why, and lists conflicts with the Direction.
 

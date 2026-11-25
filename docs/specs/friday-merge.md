@@ -96,6 +96,6 @@ metadata:
 
 ## Handed on
 
-- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):**
+- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26)** (now in [`fleet-dispatch.md`](fleet-dispatch.md#watch)):
   - how a rebase request reaches a ticket's own session;
   - how the graph loop watches for Somya's merge at unattended to PR.

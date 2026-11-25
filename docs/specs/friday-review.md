@@ -1,6 +1,6 @@
 # `friday-review`
 
-**Status:** decided (2026-11-02) in [How does a Verifier reach a Verdict, and what does the merge step do with it?](https://github.com/somyanath/friday/issues/24). Changed (2026-11-19) in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37): a finding blocks only when the script's rerun shows it, everything else real becomes a Follow-up, and Sol's calls are walled in. Nothing here is built yet.
+**Status:** decided (2026-11-02) in [How does a Verifier reach a Verdict, and what does the merge step do with it?](https://github.com/somyanath/friday/issues/24). Changed (2026-11-19) in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37): a finding blocks only when the script's rerun shows it, everything else real becomes a Follow-up, and Sol's calls are walled in. Changed (2026-11-25) in [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26): the Contested seat runs Opus at `xhigh`, and the Decision trail is read from `~/.friday/trails/`. Nothing here is built yet.
 
 **What it is:**
 
@@ -82,7 +82,7 @@ metadata:
 4. **Carry when the patch is unchanged.** If the Verdict ledger holds a Pass or a Fail for this PR with the same patch-id, it posts that result on the new head as "Pass, carried from abc123" or "Fail, carried from abc123", then stops. Nothing is launched and no model is called. An Inconclusive never carries.
 5. **Gather the inputs** into `inputs/` in a new evidence folder. Sol reaches no outside site except the project's list, so everything it reads is written there first:
    - the issue, the spec issue it links, the PR body and the diff;
-   - the Decision trail;
+   - the Decision trail, from `~/.friday/trails/<project>/<issue>-<slug>.tsv` ([`fleet-dispatch.md`](fleet-dispatch.md#decision-trails));
    - the scenario file's diff since its first commit;
    - the list of the repo's standards files: every file that documents how code should be written, found by searching the worktree. `CODING_STANDARDS.md` and `CONTRIBUTING.md` are always on it when they exist (Matt's `code-review`, [mattpocock/skills#1208](https://github.com/mattpocock/skills/pull/1208));
    - the project's list of outside sites, read from `main` ([below](#where-sols-runs-happen)).
@@ -214,10 +214,10 @@ Sol runs code it wrote to break things, right after reading text other people ma
   - `friday-architect` adds it when its cross-judge recommends a different design than the one picked, and says so on the ticket.
   - The tickets that create or change that interface carry the label; tickets that only call it don't ([`friday-architect`](friday-architect.md#contested), [#28](https://github.com/somyanath/friday/issues/28)).
   - This is pstack's order: `architect` first, then `interrogate` "if the design is contested".
-- **Who:** Opus 5.5 at `high`, running the standards and spec calls with the same instructions and schemas as Sol's:
+- **Who:** Opus 5.5 at `xhigh`, running the standards and spec calls with the same instructions and schemas as Sol's:
 
   ```
-  claude -p --model opus --effort high --restricted --tools Read,Grep,Glob \
+  claude -p --model opus --effort xhigh --restricted --tools Read,Grep,Glob \
     --strict-mcp-config --add-dir <evidence folder>/inputs \
     --json-schema "$(cat schemas/axis.json)" --output-format json \
     --no-session-persistence "<prompt>"
@@ -435,7 +435,7 @@ It posts no Verdict. Fixes that come out of it don't trigger another whole-graph
 
 ## Handed on
 
-- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):**
+- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26)** (now in [`fleet-dispatch.md`](fleet-dispatch.md#decision-trails) and [`friday-unattended-run.md`](friday-unattended-run.md#the-end)):
   - where the Decision trail lives, since the command reads it;
   - an Unattended run's report lists each PR's follow-ups for Somya to pick from, as `autopilot-full`'s reply lists "parked follow-ups".
 - **[What do friday-to-tickets, friday-architect and friday-research do, step by step?](https://github.com/somyanath/friday/issues/28):**

@@ -162,7 +162,7 @@ pstack's tooling lens is covered by categories 5 and 7.
 1. **Find the sessions** since the last usage-log line, in Project-record projects and Friday's repo. If that line is more than 30 days old, say which days' transcripts are already gone.
 2. **Extract** each session. Skip sessions with fewer than 5 of Somya's messages, as `/insights` skips very short ones.
 3. **Seats:**
-   - **Judgment:** a fresh Opus subagent replaces the session.
+   - **Judgment:** a fresh Opus subagent at `xhigh` replaces the session.
    - **Divergent:** Sol, as before.
    - If the extracts are too long for one call, split them by project, with one subagent per slice (`automate-me`'s slices).
 4. **Steps 4 to 8** of the Session Retro, plus closing stale Sightings: one occurrence and nothing for 90 days.
@@ -318,5 +318,5 @@ A Critic guessing at random fails this test 5 to 8 times in 10, depending on whe
 - **[Which recurring jobs does Friday run…?](https://github.com/somyanath/friday/issues/35):** whether the Batch Retro runs on a schedule, and on which mechanism. The Design look-back is counted at the Ship gate, so it is not a recurring job.
 - **[How does Friday prove its skills trigger…?](https://github.com/somyanath/friday/issues/34):** how a skill fix from a Retro is proven to change behaviour, and how a Triggers finding (category 10) is tested.
 - **[How does work carry across sessions…?](https://github.com/somyanath/friday/issues/31):** whether auto memory stays. If it does, its feedback entries feed `pstack-automate-me`.
-- **[How do Fleet dispatch and friday-unattended-run…?](https://github.com/somyanath/friday/issues/26):** whether an Unattended run or a Fleet may pick up Retro's project issues.
+- **[How do Fleet dispatch and friday-unattended-run…?](https://github.com/somyanath/friday/issues/26):** whether an Unattended run or a Fleet may pick up Retro's project issues. Settled there: only when Somya names them ([`friday-unattended-run.md`](friday-unattended-run.md#what-a-run-takes)).
 - **[What do the switch-on playbook and the machine setup script do…?](https://github.com/somyanath/friday/issues/29):** create the `retro:sighting` and `retro:preference` labels in Friday's repo. `cleanupPeriodDays` stays at its default. (Now in [`switch-on.md`](switch-on.md#fridays-own-repo).)

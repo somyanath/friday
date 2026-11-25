@@ -1,6 +1,6 @@
 # Switch-on
 
-**Status:** decided (2026-11-17) in [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29). Nothing here is built yet. The machine half is in [`machine-setup.md`](machine-setup.md).
+**Status:** decided (2026-11-17) in [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29). Changed (2026-11-25) in [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26): the settings block gains `modelSettings` and `statusLine`. Nothing here is built yet. The machine half is in [`machine-setup.md`](machine-setup.md).
 
 **What it is:** how a repo becomes a Friday project, how it pauses, and how it leaves. It has two halves, because the steps need two different actors:
 
@@ -75,7 +75,12 @@ It stops, with a message saying what to do, when any of these fail:
      "permissions": {
        "disableBypassPermissionsMode": "disable",
        "deny": ["force-push forms", "push to the default branch", "gh pr merge --admin", "gh auth", "--no-verify"]
-     }
+     },
+     "modelSettings": {
+       "claude-opus-5-5": { "effortLevel": "xhigh" },
+       "claude-sonnet-5-5": { "effortLevel": "high" }
+     },
+     "statusLine": { "type": "command", "command": "<Friday checkout>/scripts/statusline" }
    }
    ```
 
@@ -83,6 +88,8 @@ It stops, with a message saying what to do, when any of these fail:
    - **`skillOverrides`** comes from the Reached values: the [skill rulings](skill-rulings.md#how-to-read-the-tables)' column until `upstreams.json` is built, then its `emil` entry ([`friday-upstream-check.md`](friday-upstream-check.md#the-record-upstreamsjson)). Called is `name-only`, Somya is `user-invocable-only`, off is `off`. Friday's own key, so rewriting it never touches Somya's.
    - **The `GIT_CONFIG_*` variables send agents' `git push` through the Agent account.** This machine's own credential helper is `osxkeychain` (in `/usr/local/etc/gitconfig`), which hands git Somya's saved login whatever `GH_CONFIG_DIR` says. The empty value resets the helper list, `gh auth git-credential` then follows `GH_CONFIG_DIR`, and the two `pushInsteadOf` lines send SSH remotes over HTTPS for pushes, so Somya's SSH key isn't used either. They live in the block, so they reach agent sessions only, and Somya's own terminal is untouched.
    - The deny rules are a second net for the simple forms; the merge hook does the real checking ([#19](https://github.com/somyanath/friday/issues/19)).
+   - **`modelSettings`** holds the effort levels: every Opus step at `xhigh`, and Sonnet at `high`. It outranks Somya's user settings, so switching models with `/model` lands on the right level ([`fleet-dispatch.md`](fleet-dispatch.md#the-settings-block-holds-the-levels)). Friday's own keys, rewritten without touching Somya's.
+   - **`statusLine`** points at Friday's `scripts/statusline`. It saves Claude's 5-hour and weekly percentages for the usage log, then runs Somya's own status line command with the same input, so what Somya sees doesn't change ([`fleet-dispatch.md`](fleet-dispatch.md#reading-claudes-meter)).
 2. **Local exclusions:** `.git/info/exclude` gains Superset's local config and `.claude/worktrees/`, so nothing of Friday is committed by accident.
 3. **Superset's local config** for the project: the setup script (the workspace's block of 10 ports, the `.env` copy from the main checkout, dependency install, and `npm ci` in `.agents/` when Playwright sits there), teardown and run (ADR-0003).
 4. **The Agent account:** invited with write access, never admin, then the script accepts the invite as the Agent account.

@@ -180,6 +180,14 @@ _Avoid_: implementer, worker, owner
 A Claude Code session that runs the loop for a Builder from another model family and calls that Builder for every line of code, writing none itself.
 _Avoid_: wrapper, proxy
 
+**Coordinating session**:
+The session that runs a Ticket graph: it starts a Ticket session for each ready ticket, watches them, and merges their PRs or hands them back, writing no code itself. In an Unattended run, it is the session Somya started the run in.
+_Avoid_: orchestrator, root, manager, chief of staff
+
+**Ticket session**:
+The Fleet session that takes one ticket of a Ticket graph from its issue to a Ready PR, and rebases that PR when asked, so its branch has no other writer.
+_Avoid_: worker, child session, subagent
+
 **Critic**:
 The agent that judges a running variant's screenshots against its direction and sends it back for another round until it passes. Distinct from a Verifier, which checks that the code works.
 _Avoid_: reviewer, judge
@@ -289,6 +297,10 @@ _Avoid_: incident, occurrence, finding
 **Design look-back**:
 A look back over the last three Surfaces' Gate records, sidecars and usage, proposing changes to the slot menus, the design process's caps and the Critic for Somya to approve.
 _Avoid_: menu review, design retro
+
+**Usage log**:
+Friday's private record of what each run cost: one line per Fleet, Unattended run and Retro, with its sessions per model and how much of Claude's and Codex's limits it used. Caps and effort levels are revised from it.
+_Avoid_: cost log, budget, telemetry
 
 **Reference library**:
 Friday's private collection of screenshots of professional pages, grouped by Surface kind and picked by Somya, that the Critic ranks a Variant against. It is a baseline, never a target, and no Builder sees it.

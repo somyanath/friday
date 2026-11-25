@@ -1,6 +1,6 @@
 # Entry command
 
-**Status:** decided (2026-10-24) in [What is Friday's single entry command and which playbooks does it route to?](https://github.com/somyanath/friday/issues/11). Nothing here is built yet.
+**Status:** decided (2026-10-24) in [What is Friday's single entry command and which playbooks does it route to?](https://github.com/somyanath/friday/issues/11). Changed (2026-11-25) in [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26): effort comes from the project's settings block, an Unattended run's Route line prints a `/goal` line, and a stop in a Fleet session or an Unattended run is a comment plus `stuck`. Nothing here is built yet.
 
 `/friday` is the one command Somya types to start any task in a Friday project. It picks the task's Route and hands it to that Route's Playbook. It replaces `ask-matt`, `poteto-mode` and `poteto-help`, and carries what the [skill rulings](skill-rulings.md#what-other-friday-pieces-receive) give it. Playbooks never start on their own (ADR-0009).
 
@@ -58,14 +58,15 @@ Three questions, in order:
 ## The Route line and the restate
 
 ```
-Route: Refinement · bug · one session → design skill (Refinement path) → Ship gate · Sonnet 5.5
+Route: Refinement · bug · one session → design skill (Refinement path) → Ship gate · Sonnet 5.5 high
 ```
 
 - **The restate** (`pstack-in-your-own-words`) runs on every Route that writes code or spends a Fan-out, a Fleet or an Unattended run. It goes in the same message as the Route line, and Somya's one yes covers both.
 - **Skipped** for read-only Routes, and when Somya's message already names the exact change: `skip: restate (change named exactly)`.
 - **Never skipped** before an Unattended run that Somya starts.
-- **Somya's yes approves the change as restated.** If the evidence later rules that change out, the agent shows the evidence and stops, rather than building it anyway or swapping in another change on its own. For example, Somya asks to raise a cron job's timeout, and tracing shows a deadlock that a longer timeout would only delay (`poteto-mode`, [cursor/plugins#986](https://github.com/cursor/plugins/pull/986); [#36](https://github.com/somyanath/friday/issues/36)). How a stop is reported in a Fleet session or an Unattended run belongs to [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26).
+- **Somya's yes approves the change as restated.** If the evidence later rules that change out, the agent shows the evidence and stops, rather than building it anyway or swapping in another change on its own. For example, Somya asks to raise a cron job's timeout, and tracing shows a deadlock that a longer timeout would only delay (`poteto-mode`, [cursor/plugins#986](https://github.com/cursor/plugins/pull/986); [#36](https://github.com/somyanath/friday/issues/36)). In a Fleet session or an Unattended run, nobody is there to talk it through, so the stop is a comment on the ticket with the evidence, plus the `stuck` label ([`friday-unattended-run`](friday-unattended-run.md#stops)).
 - **In a session Friday started** (a Fleet session), the Route line is printed without waiting and the restate is skipped: `skip: restate (Finish condition approved on the ticket)`.
+- **Before an Unattended run,** the restate also holds the run's Finish condition, the blocker line and the limits. After Somya's yes, the Route line prints a ready-made `/goal` line for Somya to paste ([`friday-unattended-run`](friday-unattended-run.md#start)).
 
 ## Checks before routing
 
@@ -120,7 +121,7 @@ Every UI Route goes into the design skill, which picks Emil's skills (ADR-0008).
 | A new module shape or interface | [`friday-architect`](friday-architect.md). Somya picks the shape, so it never runs in an Unattended run. |
 | An open logic question | `friday-prototype` (logic branch) |
 | "Where is this codebase hurting?" | `matt-improve-codebase-architecture` |
-| "Run until done", "I'm going to bed" | `friday-unattended-run`. Refused, with the reason, in a project at attended (ADR-0004). |
+| "Run until done", "I'm going to bed" | [`friday-unattended-run`](friday-unattended-run.md): a Ticket graph, or one Non-UI task. Refused, with the reason, in a project at attended (ADR-0004). |
 
 ### PRs and pausing
 
@@ -144,13 +145,17 @@ A Session Retro, of the session that just finished, runs in whichever project th
 
 ## Session model
 
-A skill's `model` setting lasts only one turn, so `/friday` can't switch the session's model. The Route line names the model the Route expects. If the session is on another one, `/friday` asks Somya to type `/model <model>` before it starts.
+A skill's `model` setting lasts only one turn, so `/friday` can't switch the session's model. The Route line names the model the Route expects, and its effort. If the session is on another model, `/friday` asks Somya to type `/model <model>` before it starts.
 
-| Route | Session model |
-|---|---|
-| Surface, `matt-wayfinder`, multi-session planning, `friday-architect` | Opus 5.5 |
-| Refinement, Non-UI job, bug, refactor, PR stage, Unattended run | Sonnet 5.5. The Verifier is Sol through Codex either way. |
-| Read-only | Sonnet 5.5, with Haiku subagents for searching |
+| Route | Session model | Effort |
+|---|---|---|
+| Surface, `matt-wayfinder`, multi-session planning, `friday-architect`, a Retro, the Upstream check | Opus 5.5 | `xhigh` |
+| Refinement, Non-UI job, bug, refactor, PR stage, Unattended run. The Verifier is Sol through Codex either way. | Sonnet 5.5 | `high` |
+| Read-only | Sonnet 5.5, with Haiku subagents for searching | `high` |
+
+- **Effort comes from a file,** not from Somya. The project's settings block sets Opus 5.5 to `xhigh` and Sonnet 5.5 to `high`, so switching models with `/model` lands on the right level ([`fleet-dispatch.md`](fleet-dispatch.md#the-settings-block-holds-the-levels)).
+- **`/friday` checks it** from `CLAUDE_EFFORT`, and says something only when the level is wrong, asking for `/effort <level>`.
+- **Every Opus step runs at `xhigh`,** subagents and `claude -p` calls included, which set their own level. Sessions Friday starts pass `--effort`: `high` for a ticket session, `medium` for a Host session.
 
 ## How long a Route lasts
 
@@ -178,8 +183,9 @@ Friday adds two:
 
 ## Fleet sessions
 
-- A session Friday starts for one job in a Fleet gets `/friday #<issue>` as its first prompt, so every job is routed the same way, whoever starts it.
+- A session Friday starts for one job in a Fleet gets `/friday #<issue>` as its first prompt, so every job is routed the same way, whoever starts it. `dispatch` starts it ([`fleet-dispatch.md`](fleet-dispatch.md#dispatch)).
 - Define's Variant Builders are the exception. They get the design skill's Builder prompt.
+- **Nobody answers a Fleet session,** so the "carry on from it" offer for an open PR or Pickup note is taken as yes. A restarted session picks up from the branch and PR already there. Any other question makes the ticket `stuck`, with the question as the reason.
 
 ## Friday's own repo
 

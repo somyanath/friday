@@ -1,6 +1,6 @@
 # Machine setup
 
-**Status:** decided (2026-11-17) in [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29). Changed (2026-11-19) in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37): the read list for Sol's Verdict calls, and the smoke check's wall tests. Nothing here is built yet. The per-project half is in [`switch-on.md`](switch-on.md).
+**Status:** decided (2026-11-17) in [What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29). Changed (2026-11-19) in [Should a Verdict's blocking findings need a run that proves them, and do problems already on the base block a PR?](https://github.com/somyanath/friday/issues/37): the read list for Sol's Verdict calls, and the smoke check's wall tests. Changed (2026-11-25) in [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26): the `trails/` and `usage/` folders, the check on `CLAUDE_CODE_EFFORT_LEVEL`, and the smoke check's usage read. Nothing here is built yet. The per-project half is in [`switch-on.md`](switch-on.md).
 
 **What it is:** everything a Mac needs before any project can be switched on, kept in two pieces:
 
@@ -39,7 +39,7 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
 
 ### What it applies
 
-1. **Folders:** `~/.friday/` with `gh-agent/`, `gates/` and `verdicts/`.
+1. **Folders:** `~/.friday/` with `gh-agent/`, `gates/`, `verdicts/`, `trails/`, `usage/` and `watch/` ([`fleet-dispatch.md`](fleet-dispatch.md)).
 2. **Claude Code, user scope:**
    - Friday's marketplace, from GitHub `somyanath/friday`, with auto-update on ([how](#how-friday-updates-arrive)) and the `friday` plugin **off** at user scope, since projects switch it on one by one ([#17](https://github.com/somyanath/friday/issues/17));
    - `FRIDAY_CHECKOUT` in the user settings' `env`, pointing at this checkout, which is how sessions find the Project records.
@@ -69,6 +69,7 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
      - a server started under the app's profile can't read the home folder.
 
      A failed wall check is `needs-you`. Until it passes, Verdicts run with no network at all, and say so.
+   - **the usage read:** `codex app-server` still answers `account/rateLimits/read` with at least one window. A failure is `needs-you`, and the usage log's `codex` column stays blank until it passes ([`fleet-dispatch.md`](fleet-dispatch.md#reading-codexs-meter)).
 
    For scale, 11 test runs in [#14](https://github.com/somyanath/friday/issues/14) used under 1% of the weekly Codex limit.
 8. **Superset:** its Claude command becomes `claude --permission-mode auto` and its Codex preset is switched off ([#19](https://github.com/somyanath/friday/issues/19)). When Superset's per-host store can't be edited safely, this is `needs-you`, with the clicks (Settings → Agents).
@@ -93,9 +94,10 @@ Each step reports `ok` (already right), `fixed` (it just set it), `needs-you` (S
   - `fail` when a skill reached as called or read is missing, a path Friday reads is missing, or a flag changed so that Friday can't reach a skill the way the manifest says;
   - `needs-you` for any changed file, a new skill folder, or another flag change: "Emil's skills changed: say 'check the upstreams' in Friday's repo."
   - Codex 0.163 already calls `$CODEX_HOME/skills` deprecated. A version that stops reading it, with the links in step 11 missing, is `fail`.
+- **`CLAUDE_CODE_EFFORT_LEVEL` is unset,** in the shell and in the `env` of every settings file, because it outranks the effort levels in each project's settings block. Set anywhere, it's `needs-you`, naming where ([`fleet-dispatch.md`](fleet-dispatch.md#the-settings-block-holds-the-levels)).
 - **Managed settings and the hook script** match the checkout's copies. After a merged change to either, this is `needs-you`: rerun setup in a plain terminal.
 - **Each switched-on project** (every Project record outside `projects/archive/`), read-only:
-  - the settings block is present, with its keys, and its `skillOverrides` match the Reached values, or `needs-you` with `! scripts/friday on <path>`;
+  - the settings block is present, with its keys, its `skillOverrides` match the Reached values, and its `modelSettings` and `statusLine` match the ones `scripts/friday on` writes, or `needs-you` with `! scripts/friday on <path>`;
   - the Agent account has write, not admin;
   - `agent-gates` is present and active, or the project is on the private path;
   - the labels and the squash and branch settings;
@@ -204,4 +206,4 @@ Nothing in projects, Claude Code or Superset needs touching: Superset only start
 ## Handed on
 
 - **[Which recurring jobs does Friday run, on which mechanism, and what does the weekly sweep do?](https://github.com/somyanath/friday/issues/35):** when `scripts/friday setup --check` runs, and how old a health report may be before `/friday` treats it as missing. The token reminder can read the report's expiry check.
-- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):** a Fleet or Unattended run doesn't start while the health report has a `fail`.
+- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):** a Fleet or Unattended run doesn't start while the health report has a `fail`. Settled there: `dispatch` reads the report before every session it starts ([`fleet-dispatch.md`](fleet-dispatch.md#dispatch)).

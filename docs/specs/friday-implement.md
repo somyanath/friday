@@ -1,6 +1,6 @@
 # `friday-implement`
 
-**Status:** decided (2026-10-28) in [What do friday-implement, friday-tdd and friday-pr do, from ticket to ready PR?](https://github.com/somyanath/friday/issues/23). Nothing here is built yet.
+**Status:** decided (2026-10-28) in [What do friday-implement, friday-tdd and friday-pr do, from ticket to ready PR?](https://github.com/somyanath/friday/issues/23). Changed (2026-11-25) in [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26): sessions start, get watched and restart through `dispatch` and `watch`, the loop starts one ticket before fanning out, and the Decision trail lives in `~/.friday/trails/`. Nothing here is built yet.
 
 **What it is:**
 
@@ -51,6 +51,9 @@ metadata:
     refactor.md     the refactor branch
     scripts/
       frontier      reads a spec issue's tickets, prints the frontier as JSON
+      dispatch      starts, messages, restarts and archives Fleet sessions (fleet-dispatch.md)
+      watch         waits on GitHub and Paradev with no model, and wakes the coordinating session
+      usage         reads Claude's and Codex's meters and writes the usage log
   ```
 
 ## Who does what
@@ -59,10 +62,10 @@ metadata:
 |---|---|---|
 | Plan with Somya: the spec, the tickets, seams and Finish conditions | the planning session (`matt-to-spec`, `friday-to-tickets`) | Opus 5.5 |
 | Find files and read code | Explore subagents, returning file pointers, conventions and test commands, never pasted dumps | Haiku 5.5 |
-| Work out the approach, write the tests and code, run the checks, open the PR, drive it to Ready | the Builder: the ticket's own session | Sonnet 5.5 |
+| Work out the approach, write the tests and code, run the checks, open the PR, drive it to Ready | the Builder: the ticket's own session | Sonnet 5.5 (`high`) |
 | Edit along clean seams, after shared groundwork lands (rare) | at most 3 editing subagents, each in its own worktree; the session integrates and verifies (#12) | Sonnet 5.5 |
 | The Verdict: fixed steps, then judgement | the Verdict command runs the steps; the Verifier judges through Codex, with an Opus seat beside it on Contested work ([`friday-review`](friday-review.md)) | GPT-6.1 Sol |
-| Coordinate a graph | the coordinating session; it writes no code | Sonnet 5.5 |
+| Coordinate a graph | the coordinating session; it writes no code | Sonnet 5.5 (`high`) |
 
 - **No mandatory hand-off.** pstack's `feature` makes the lead session hand all code to a subagent, so the reviewer never wrote it. Friday gets that separation from the Verifier, which is from the other family (ADR-0004), and from `friday-review`, which never runs in the session that wrote the code. A second Sonnet context per ticket would cost more and check nothing new.
 - **A new module shape or interface** is outside the ticket. The Builder stops and goes back to `/friday`, which routes it to `friday-architect` (Opus). In a graph or an Unattended run, it stops as `stuck` with "needs friday-architect", because Somya picks the shape there ([#28](https://github.com/somyanath/friday/issues/28)).
@@ -85,7 +88,7 @@ By the time it starts, `/friday` has picked the Route, restated the task, and cr
    - **Cadence:** typecheck and single test files often, the full suite once at the end.
    - **On the running app as it goes:** the Verification skill's `launch --dev` and `check`.
 6. **Commit small as it goes.** History is never reshaped, because merges are squash only (ADR-0007).
-7. **Keep a Decision trail** with `pstack-decision-trail`: seams it picked, departures from the ticket, skipped steps. ADR-0004 requires one before any Non-UI merge. Where it lives belongs to [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26).
+7. **Keep a Decision trail** with `pstack-decision-trail`: seams it picked, departures from the ticket, skipped steps. ADR-0004 requires one before any Non-UI merge. It lives at `~/.friday/trails/<project>/<issue>-<slug>.tsv`, private and kept like the Verdict ledger ([`fleet-dispatch.md`](fleet-dispatch.md#decision-trails)).
 8. **Before the PR:**
    1. the full suite and the typecheck pass;
    2. `emil-unslop-code` runs on its own diff, following the codebase's own style;
@@ -109,28 +112,33 @@ By the time it starts, `/friday` has picked the Route, restated the task, and cr
 
 Runs a whole Ticket graph: the sub-issues of a spec issue, written by `friday-to-tickets` with blocking links. `/friday #<spec issue>` starts it, or `friday-unattended-run` does when its job is a ticket graph (ADR-0012). It runs at every Autonomy level; only merging changes.
 
-**The coordinating session** is Sonnet 5.5 and writes no code. It takes a ticket's state only from GitHub (issues, PRs, checks) and from the ticket sessions' reports.
+**The coordinating session** is Sonnet 5.5 at `high` and writes no code. It takes a ticket's state only from GitHub (issues, PRs, checks) and from the ticket sessions' reports.
 
 1. **Read the spec issue and its tickets once.**
 2. **Compute the frontier** with `scripts/frontier <spec issue>`. It prints JSON:
    - `ready`: open, every blocker closed, unassigned, not `stuck`, not a Surface; in sub-issue order;
    - `surfaces`: Surface tickets, never started here;
-   - `in_flight`, `blocked`, `stuck`, `merged`.
+   - `unscoped`: a ticket without a Finish condition, or without scenario words or a "no new user path" line. It is never started, because nobody could tell when it's done (pstack `orchestrate`'s Supervision rules);
+   - `in_flight`, `blocked`, `stuck`, `merged`;
+   - `finish`: the link to an Unattended run's Finish condition comment on the spec issue, when there is one.
 
    Like every Friday command, it returns JSON and its errors say what to do instead.
-3. **Start ready tickets,** at most 3 at once (the cap for Fleets other than Define, #12).
-   - **Claim** each by assigning it to the Agent account.
-   - **Start** a Fleet session in its own Superset workspace whose only prompt is `/friday #<ticket>` ([entry command](entry-command.md#fleet-sessions)). How a session is started and tracked belongs to [How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26).
+3. **Start ready tickets** with `scripts/dispatch start <ticket>` ([`fleet-dispatch.md`](fleet-dispatch.md#dispatch)). It refuses on a health `fail`, claims the ticket for the Agent account, and starts a Fleet session in its own Paradev workspace whose only prompt is `/friday #<ticket>` ([entry command](entry-command.md#fleet-sessions)).
+   - **One ticket first.** The loop starts one ticket, and fans out once that ticket's PR is Ready, meaning its Verdict passed. That proves the workspace, the build, the Live check and the Verdict before more sessions spend the week.
+   - **Then at most 3 at once** (the cap for Fleets other than Define, #12). Only sessions still working toward Ready count. A session at Ready or `stuck` is idle.
    - **A Refinement ticket** routes itself through the design skill's Refinement path, like any UI work.
+   - **Watch.** The coordinating session starts `scripts/watch` as a background command and never ends a turn without it, unless the run is over. It wakes the session on a Ready, merged or behind PR, a `stuck` ticket, and a session that ended, hung or is waiting for an answer ([`fleet-dispatch.md`](fleet-dispatch.md#watch)).
 4. **Short pointers between agents.** The ticket's issue holds everything a session needs, so the brief is only `/friday #<ticket>`. A session reports back only its PR link and state: Ready, or `stuck`. Nothing is pasted either way.
 5. **Merge Ready PRs one at a time.** The coordinating session runs [`friday-merge`](friday-merge.md) for each, so merge prompts reach Somya in one place, and merges stay serial, as the ruleset's up-to-date rule needs (ADR-0007).
-   - **A PR that falls behind `main`** goes back to its own ticket session to rebase, because a branch has one writer. How the request reaches that session belongs to the Fleet dispatch ticket.
+   - **A PR that falls behind `main`** goes back to its own ticket session to rebase, because a branch has one writer. `dispatch send` types `/friday <PR link>` into that session, or starts a fresh one in the same workspace if it's gone.
    - **attended:** the merge hook asks Somya before each merge.
-   - **unattended to PR:** the hook refuses agent merges, so Somya merges in the browser and the loop watches for it.
+   - **unattended to PR:** the hook refuses agent merges, so Somya merges in the browser and `watch` wakes the loop when Somya does.
    - **unattended to merge:** it merges once the merge conditions hold (ADR-0004).
    - **UI work** (a Refinement ticket's PR): Somya merges in the browser at the Ship gate (ADR-0007).
-6. **Close and continue.** Each PR body ends with `Closes #<ticket>`, so GitHub closes the ticket only when its PR merges. After every merge the loop recomputes the frontier and starts what became ready.
-7. **Stuck tickets** carry a comment and the `stuck` label (stop rule above). Tickets that depend on one wait; the rest carry on.
+6. **Close and continue.** Each PR body ends with `Closes #<ticket>`, so GitHub closes the ticket only when its PR merges. After every merge the loop archives the ticket's workspace (`dispatch archive`), recomputes the frontier and starts what became ready.
+7. **Stuck tickets** carry a comment and the `stuck` label (stop rule above). Tickets that depend on one wait; the rest carry on. A `stuck` ticket keeps its workspace, so Somya can look.
+   - **A session that ended** with neither a Ready PR nor `stuck`, or that hung, is restarted with the same prompt, at most twice. Then it goes `stuck` with "session ended twice without a result".
+   - **A session waiting for an answer** goes `stuck` with the question as the reason, because the coordinating session never answers for Somya.
 8. **Shared files.** The loop trusts the blocking links `friday-to-tickets` wrote between tickets that touch the same shared file, and never guesses. If two parallel PRs still collide, the one that merges second rebases in its PR stage.
 9. **Final check,** once the last ticket merges, skipped when the graph merged only one ticket:
    - **On `main`, production build:** every ticket's Finish condition, every ticket's Live check scenario, and the full Feature map. New features join the map only in its maintenance pass, so the tickets' own scenarios are what cover them here.
@@ -140,14 +148,21 @@ Runs a whole Ticket graph: the sub-issues of a spec issue, written by `friday-to
      - whether the spec as a whole is met, including requirements no ticket covered.
    - **Defects** need a run, like a Verdict's Blocking findings, and become bug tickets in the same graph, which `/friday` routes to `friday-debugging`. **Follow-ups**, the review's own and every ticket's from its Verdict, are listed for Somya to choose from.
    - It runs once per graph. Fixes that come out of it don't trigger another whole-graph review.
-10. **End** when no open ticket is left, or nothing can move without Somya. The reply catches Somya up with `pstack-ketchup`:
+10. **End** when no open ticket is left, or nothing can move without Somya. The reply catches Somya up with `pstack-ketchup`, built from live `gh pr view` and `gh pr checks` output at report time, and accounting for every session the loop started:
     - each ticket's state and PR;
     - what merged;
     - stuck tickets and why;
     - Surface tickets to start with `/friday`;
     - the final check's results, and the follow-ups to choose from.
 
-**In an Unattended run,** `friday-unattended-run` calls this loop and adds what only it needs: the run's Finish condition, its Decision trail, and not waiting on Somya except at the gates, the Always-pause list and a Rule conflict.
+    It then writes one line to the usage log (`scripts/usage log`, [`fleet-dispatch.md`](fleet-dispatch.md#the-usage-log)).
+
+**In an Unattended run,** [`friday-unattended-run`](friday-unattended-run.md#a-ticket-graph) calls this loop and adds what only it needs:
+- the run's Finish condition, posted on the spec issue;
+- its Decision trail;
+- not waiting on Somya except where a stop applies;
+- a checkpoint catch-up when only Somya can move the run, after which it keeps watching;
+- a Sol review of the run's trail at the end.
 
 ## PR stage (`pr-stage.md`)
 
@@ -230,11 +245,11 @@ A missing feature or a real bug found on the way is split out as its own ticket.
 
 ## Handed on
 
-- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26):**
+- **[How do Fleet dispatch and friday-unattended-run start, track and finish jobs?](https://github.com/somyanath/friday/issues/26)** (now in [`fleet-dispatch.md`](fleet-dispatch.md) and [`friday-unattended-run.md`](friday-unattended-run.md)):
   - how the coordinating session starts ticket sessions, tracks them and asks one to rebase;
   - where the Decision trail lives;
   - the effort each session runs at.
-  - Also: a coordinating session that must merge (unattended to merge) can't be a background session, because background sessions never merge (ADR-0007).
+  - Also: a coordinating session that must merge (unattended to merge) can't be a background session, because background sessions never merge (ADR-0007). It is the session Somya started.
 - **[What do friday-to-tickets, friday-architect and friday-research do, step by step?](https://github.com/somyanath/friday/issues/28):** `friday-to-tickets` adds a blocking link between tickets that touch the same shared file.
 - **[What do the switch-on playbook and the machine setup script do, step by step?](https://github.com/somyanath/friday/issues/29)** (now in [`switch-on.md`](switch-on.md) and [`machine-setup.md`](machine-setup.md)):
   - each project's squash message set to "PR title and description";
