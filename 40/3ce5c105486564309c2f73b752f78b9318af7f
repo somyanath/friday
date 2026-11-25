@@ -1,0 +1,30 @@
+docs/specs/verification-skill.md
+  s_f70e4aa62d2a2c::t_3dfd4c67f75f26 234
+docs/specs/skill-rulings.md
+  s_f70e4aa62d2a2c::t_3dfd4c67f75f26 303,398,625
+docs/specs/friday-unattended-run.md
+  s_f70e4aa62d2a2c::t_3dfd4c67f75f26 218
+GLOSSARY.md
+  s_f70e4aa62d2a2c::t_a2804b4c4ec813 81-84
+docs/specs/friday-debugging.md
+  s_f70e4aa62d2a2c::t_8c319e9b95b2bf 82,88
+  s_f70e4aa62d2a2c::t_105b1907fc6c62 1-81,83-87,89-218
+docs/specs/friday-prototype.md
+  s_f70e4aa62d2a2c::t_ce42c882d60a8a 1-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "403ce5c105486564309c2f73b752f78b9318af7f",
+  "prompts": {},
+  "sessions": {
+    "s_f70e4aa62d2a2c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8cfe7c-444f-46a2-8639-a58b7eec7db4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
