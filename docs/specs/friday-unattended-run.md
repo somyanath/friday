@@ -215,5 +215,5 @@ An example: an unrelated flaky test, `checkout.spec.ts`, fails CI on every ticke
 
 ## Handed on
 
-- **[What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27):** `friday-debugging`, hillclimb included, runs as a single-task Unattended run. Where it would ask Somya, it decides and logs it in the trail, and its stops are a comment plus `stuck`.
+- **[What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27):** `friday-debugging`, hillclimb included, runs as a single-task Unattended run. Where it would ask Somya, it decides and logs it in the trail, and its stops are a comment plus `stuck`. Now in [`friday-debugging.md`](friday-debugging.md#in-an-unattended-run).
 - **[Should Friday's other Codex calls get the Verdict's walls?](https://github.com/somyanath/friday/issues/38):** the trail review, a new read-only Sol call.

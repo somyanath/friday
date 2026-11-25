@@ -300,6 +300,7 @@ Friday ends up with 16 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-prototype`
 
+- **Spec:** [`friday-prototype.md`](friday-prototype.md), with the demo and experiment branches, who decides, the `prototype/<issue>-<slug>` branch and the decision record ([#27](https://github.com/somyanath/friday/issues/27)).
 - **Built from:** Matt `prototype` (logic branch); pstack `prototype` playbook, `principle-exhaust-the-design-space`; calls Emil's `emil-prototype` in place.
 - **Place:** Refinement, Non-UI work, Friday upkeep (wayfinder prototype tickets). Never a Surface, which goes through the design skill's Fleet.
 - **Must do:**
@@ -394,6 +395,7 @@ Friday ends up with 16 `friday-` skills, 10 `matt-` copies and 15 `pstack-` copi
 
 ### `friday-debugging`
 
+- **Spec:** [`friday-debugging.md`](friday-debugging.md), with the light pass and when the full process starts, the stops, the performance branch, hillclimb mode, the forensics step and its tools ([#27](https://github.com/somyanath/friday/issues/27)).
 - **Built from:** Matt `diagnosing-bugs`; pstack `bug-fix`, `perf-issue`, `runtime-forensics`, `hillclimb` playbooks, `benchmark-checklist`, `principle-fix-root-causes`, `principle-attack-the-premise`; `why`'s "read the history first" step.
 - **Place:** Non-UI work, Refinement.
 - **Must do:**
@@ -620,7 +622,7 @@ Decided (2026-11-17) in [What do Matt's and pstack's changes since the judged ve
 | `wizard`: template fixes, including single-quoted `.env` values so secrets with `$`, `#` or quotes survive ([#1198](https://github.com/mattpocock/skills/pull/1198), [#1237](https://github.com/mattpocock/skills/pull/1237)) | Adopt | `matt-wizard`, which `scripts/friday wizard` is built with |
 | The GitHub tracker template: comment, then close, because `gh issue close --comment` drops the comment on a closed issue; check the target repo before filing; read issues with `--json`; `gh`'s own sub-issue and blocking flags ([#1228](https://github.com/mattpocock/skills/pull/1228), [#1197](https://github.com/mattpocock/skills/pull/1197), [#1187](https://github.com/mattpocock/skills/pull/1187), [#1169](https://github.com/mattpocock/skills/pull/1169)) | Adopt | The `matt-` copies' issue conventions, now taken from Matt's template ([above](#owned-copies-with-edits)) |
 | `setup-matt-pocock-skills` wires a git remote first and creates missing labels ([#1228](https://github.com/mattpocock/skills/pull/1228), [#1197](https://github.com/mattpocock/skills/pull/1197)) | Already covered | [`switch-on.md`](switch-on.md): its first check needs a GitHub remote, and step 5 creates missing labels |
-| `diagnosing-bugs` diffs a forced mutation against a pristine copy before trusting the red ([#1209](https://github.com/mattpocock/skills/pull/1209)) | Hand off | [What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27) |
+| `diagnosing-bugs` diffs a forced mutation against a pristine copy before trusting the red ([#1209](https://github.com/mattpocock/skills/pull/1209)) | Adopt | `friday-debugging`'s "watch it fail" step, handed to and decided in [What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27) ([spec](friday-debugging.md#the-bug-branch-skillmd)) |
 | `claude-handoff` saves the summary to a file and passes it as `-- "$(cat <file>)"`, so the shell expands nothing in it ([#1185](https://github.com/mattpocock/skills/pull/1185)) | Hand off | [How does work carry across sessions, and does Friday need a memory store?](https://github.com/somyanath/friday/issues/31) |
 | `chief-of-staff` keeps its memory in a dated, commit-cited wiki ([#1304](https://github.com/mattpocock/skills/pull/1304), [#1363](https://github.com/mattpocock/skills/pull/1363)) | Hand off | The same ticket. Its "decide yourself which candidates are worth pursuing, then pursue them" after a retro is skipped: Friday improves only by proposal ([`friday-retro`](friday-retro.md)). |
 | `implement` fetches the ticket and states its title ([#1196](https://github.com/mattpocock/skills/pull/1196)); `implement-spec` starts a fresh implementer per ticket ([#1342](https://github.com/mattpocock/skills/pull/1342)); `to-tickets` files sub-issues ([#1188](https://github.com/mattpocock/skills/pull/1188)); `ask-matt` reads a skill before describing it ([#1194](https://github.com/mattpocock/skills/pull/1194)) | Already covered | [`friday-implement`](friday-implement.md), where each ticket is its own Fleet session (ADR-0012); [`friday-to-tickets`](friday-to-tickets.md); the entry command |

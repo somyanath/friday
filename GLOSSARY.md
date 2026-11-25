@@ -78,6 +78,10 @@ _Avoid_: helper, utility skill
 The written record of a new module shape for Non-UI work, posted on the job's issue: the shape Somya picked, the drafts it was picked from, and the signs that it isn't holding. Tickets that build the shape link to it.
 _Avoid_: design note, design doc, RFC
 
+**Prototype**:
+Throwaway work that settles one decision, such as a clickable demo of a state model, an experiment script, or UI versions behind a live picker. It is kept on its own branch, never merged, and only the decision it settled moves into the real code. Unlike a Variant, it is never judged at a gate or built for real.
+_Avoid_: spike, mock, proof of concept
+
 ### Projects
 
 **Project record**:

@@ -231,4 +231,4 @@ pstack's pass stays: index hygiene, a source wave, reconcile, a live pass, triag
   - when the full map runs;
   - when the maintenance pass runs;
   - deleting old evidence folders.
-- [What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27): whether Chrome DevTools MCP's performance traces, Lighthouse and source-mapped errors serve `friday-debugging`. They were ruled out for Live checks, not for investigating.
+- [What do friday-debugging and friday-prototype do, step by step?](https://github.com/somyanath/friday/issues/27): whether Chrome DevTools MCP's performance traces, Lighthouse and source-mapped errors serve `friday-debugging`. They were ruled out for Live checks, not for investigating. **Decided:** `friday-debugging`'s scripts call the DevTools CLI from the same package, attached to this skill's Chrome; the MCP server isn't installed ([`friday-debugging.md`](friday-debugging.md#tools)).
