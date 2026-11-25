@@ -1,0 +1,48 @@
+GLOSSARY.md
+  s_7ba42dd991eb57::t_68992d288f4f4b 183-190,301-303
+  s_7ba42dd991eb57::t_456703605db75f 304
+docs/adr/0003-superset-hosts-fleets-claude-code-orchestrates.md
+  s_7ba42dd991eb57::t_f98e98b0d2ae85 16,22
+docs/specs/fleet-dispatch.md
+  s_7ba42dd991eb57::t_baebe43c11524f 1-69,71-236
+  s_7ba42dd991eb57::t_5a386fe7d9623a 70
+docs/specs/switch-on.md
+  s_7ba42dd991eb57::t_dad05604b21e73 3,78-83,91-92
+docs/specs/friday-retro.md
+  s_7ba42dd991eb57::t_71c06087bea449 165,321
+docs/specs/machine-setup.md
+  s_7ba42dd991eb57::t_dad05604b21e73 3,42,72,97,100,209
+docs/specs/design-skill.md
+  s_7ba42dd991eb57::t_480afb6106e7c7 179-182
+  s_7ba42dd991eb57::t_71c06087bea449 3,118,188,203
+docs/specs/friday-review.md
+  s_7ba42dd991eb57::t_71c06087bea449 3,85,217,220,438
+docs/specs/friday-unattended-run.md
+  s_7ba42dd991eb57::t_6ac46026357a2b 1-219
+docs/specs/skill-rulings.md
+  s_7ba42dd991eb57::t_dad05604b21e73 440,639-640
+docs/specs/entry-command.md
+  s_7ba42dd991eb57::t_71c06087bea449 3,61,67,69,124,148,150-158,186,188
+docs/specs/friday-merge.md
+  s_7ba42dd991eb57::t_71c06087bea449 99
+docs/specs/friday-implement.md
+  s_7ba42dd991eb57::t_6dd89b08f9e729 122-123
+  s_7ba42dd991eb57::t_71c06087bea449 3
+  s_7ba42dd991eb57::t_1ef882db98cc15 54-56,65,68,91,115,121,126-128,130,133,135,138-141,151,158-165,248,252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a63628b11c6eddd44501787605dd9cc1af6b5584",
+  "prompts": {},
+  "sessions": {
+    "s_7ba42dd991eb57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c630a74-913c-420d-81fd-11c77f5b0d27",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Somyanath_Mohanty <mohantysomyanath@gmail.com>"
+    }
+  }
+}
